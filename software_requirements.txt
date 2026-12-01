@@ -2,8 +2,9 @@ MATLAB GUIs
 ===========
 MATLAB is required for the GUIs; Python is not required for slip analysis.
 See docs/getting_started.rst for MATLAB R2025a-and-newer compatibility notes.
-MTEX is optional for EBSD import and MTEX-specific calculations. Choose a
-release compatible with MATLAB; the legacy STABiX adapters are not certified
+MTEX 7.2.0 is optional for EBSD import and MTEX-specific calculations. The
+MTEX functions used by STABiX were last reviewed against that release, which
+requires MATLAB R2022b or newer. The legacy STABiX adapters are not certified
 against every current MTEX release.
 YAMLMatlab and export_fig are bundled under third_party_code.
 Some export_fig vector-export workflows also require Ghostscript.
@@ -15,6 +16,13 @@ Install: python -m pip install -r python/requirements.txt
 These requirements are lower bounds, not a frozen environment; pip selects
 current releases compatible with the selected Python interpreter.
 MATLAB and MTEX are not needed for these standalone examples.
+
+Optional MTEX Python examples and notebooks
+===========================================
+Python >= 3.12
+Install: python -m pip install -r python/requirements-mtex.txt
+These examples use MTEX Python 1.0.0 and are separate from the standalone
+requirements because they require Python 3.12 or newer.
 
 Optional Granta MI integration
 =============================

@@ -42,7 +42,7 @@ if max(ebsd.phase) < 3
     end
 
     % remove some very small grains
-    ebsd(grains(grains.grainSize<str2num(char(GrainSize)))) = [];
+    ebsd(grains(grains.numPixel<str2num(char(GrainSize)))) = [];
     [grains,ebsd.grainId] = calcGrains(ebsd,'angle',str2num(char(GrainCalc))*degree);
 
     % smooth grain boundaries

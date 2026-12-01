@@ -1,0 +1,250 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A MATLAB toolbox to analyze grain boundary inclination from SEM images &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="STABiX applications and examples" href="applications.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-use-the-toolbox">How to use the toolbox?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">See also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#links">Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#authors">Authors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keywords">Keywords</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">A MATLAB toolbox to analyze grain boundary inclination from SEM images</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/gui_gbinc.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="a-matlab-toolbox-to-analyze-grain-boundary-inclination-from-sem-images">
+<h1>A MATLAB toolbox to analyze grain boundary inclination from SEM images<a class="headerlink" href="#a-matlab-toolbox-to-analyze-grain-boundary-inclination-from-sem-images" title="Link to this heading"></a></h1>
+<p>First, download the source code of the MATLAB toolbox.</p>
+<figure class="align-left">
+<a class="reference external image-reference" href="https://github.com/stabix/stabix"><img alt="_images/download.png" height="19" src="_images/download.png" width="21" />
+</a>
+</figure>
+<p><a class="reference external" href="https://github.com/stabix/stabix">Source code is hosted on GitHub.</a></p>
+<figure class="align-left">
+<a class="reference external image-reference" href="https://github.com/stabix/stabix/archive/master.zip"><img alt="_images/normal_folder.png" height="20" src="_images/normal_folder.png" width="20" />
+</a>
+</figure>
+<p><a class="reference external" href="https://github.com/stabix/stabix/archive/master.zip">Download source code as a .zip file</a>.</p>
+<p>This toolbox determines grain-boundary inclination from two micrographs acquired before and after serial polishing.
+At least three markers, such as microindents, are needed to register the images.</p>
+<p>Examples of <a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_gbinc/sem_pictures_serial_polishing">micrographs from serial polishing.</a></p>
+<p>To get started with this toolbox, clone the repository, start MATLAB, and change
+to the repository’s root folder. Add the toolbox folders to the MATLAB search
+path by running <code class="docutils literal notranslate"><span class="pre">path_management</span></code>.
+Finally you can start the launcher by typing <a class="reference external" href="https://github.com/stabix/stabix/blob/master/demo.m">demo</a> or
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_gbinc/A_gui_gbinc.m">A_gui_gbinc</a> at the MATLAB command prompt.</p>
+<section id="how-to-use-the-toolbox">
+<h2>How to use the toolbox?<a class="headerlink" href="#how-to-use-the-toolbox" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Run the function <a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_gbinc/A_gui_gbinc.m">A_gui_gbinc.m</a>.</p></li>
+<li><p>Select your first image before serial polishing.</p></li>
+<li><p>Calibrate the image to obtain the scale factor.</p></li>
+<li><p>Detect the edges.</p></li>
+<li><p>Repeat the same operation for the second image obtained after serial polishing.</p></li>
+<li><p>Overlay the images:</p>
+<ul class="simple">
+<li><p>If control points do not exist (as on the first run), a window appears so you can define them.</p></li>
+<li><p>Define three control points per image.</p></li>
+<li><p>Select a point on the figure on the left, then on the figure on the right,
+and repeat this operation twice.</p></li>
+<li><p>Close the control-point selection window (Ctrl+W).</p></li>
+<li><p>Control points are saved in a <code class="docutils literal notranslate"><span class="pre">.mat</span></code> file in the same folder as the first image loaded.</p></li>
+</ul>
+</li>
+<li><p>If the control points are unsatisfactory, delete them and repeat step 6 to set new control points and generate a new overlay.</p></li>
+<li><p>Optionally, save the overlay as <code class="docutils literal notranslate"><span class="pre">screenshot.png</span></code> in the same folder as the first image loaded.</p></li>
+<li><p>Measure the distance between the edges (Vickers faces) or ridges of a single Vickers indent (see <a class="reference internal" href="#vickers-indent"><span class="std std-numref">Figure 43</span></a>).</p></li>
+<li><p>Measure the distance between the grain-boundary edges.</p></li>
+<li><p>The grain-boundary inclination is reported in degrees.</p></li>
+</ol>
+<ul>
+<li><p>Calculation of the thickness of material removed by polishing</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-h-polished">
+<span class="eqno">(30)<a class="headerlink" href="#equation-h-polished" title="Link to this equation"></a></span>\[h = \frac{d}{\tan(90 - \alpha)}\]</div>
+</div></blockquote>
+</li>
+</ul>
+<p>Here, <span class="math notranslate nohighlight">\(d\)</span> is the distance between the edges (Vickers faces) or ridges of a
+single Vickers indent measured before and after polishing, and <span class="math notranslate nohighlight">\(\alpha\)</span>
+is the angle between the Vickers indent and the sample surface (see <a class="reference internal" href="#vickers-indent"><span class="std std-numref">Figure 43</span></a>).</p>
+<ul>
+<li><p>Calculation of grain boundary inclination</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-gb-inclination">
+<span class="eqno">(31)<a class="headerlink" href="#equation-gb-inclination" title="Link to this equation"></a></span>\[GB_{inc} = \tan \left(\frac{d_{GB}}{h}\right)\]</div>
+</div></blockquote>
+</li>
+</ul>
+<p>Here, <span class="math notranslate nohighlight">\(d_{GB}\)</span> is the distance between grain-boundary traces measured
+before and after polishing, and <span class="math notranslate nohighlight">\(h\)</span> is the calculated thickness of
+material removed by polishing.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/gui_gb_inc.png.gif"><img alt="_images/gui_gb_inc.png.gif" height="465" src="_images/gui_gb_inc.png.gif" width="773" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 41 </span><span class="caption-text"><em>Screenshots of the MATLAB GUI used to calculate grain-boundary inclination.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="vickers-indent">
+<a class="reference internal image-reference" href="_images/Vickers_indent.png"><img alt="_images/Vickers_indent.png" height="279" src="_images/Vickers_indent.png" width="884" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 43 </span><span class="caption-text"><em>Schematics of a) the top view of a Vickers indent (before and after polishing) and b) the cross-sectional view.</em></span><a class="headerlink" href="#vickers-indent" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Images should have the same scale factor.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Distances and grain boundary inclination values are obtained with the mean scale factor of the two images.</p>
+</div>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://doi.org/10.1016/0036-9748(89)90129-4">V. Randle and Dingley D., “Measurement of boundary plane inclination in a scanning electron microscope.”, Scripta Metall., 1989, 23, pp. 1565–1569.</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/S1359-6462(01)00975-7">V. Randle, “A methodology for grain boundary plane assessment by single-section trace analysis.”, Scripta Mater., 2001, 44, pp. 2789-2794.</a></p>
+</section>
+<section id="links">
+<h2>Links<a class="headerlink" href="#links" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="http://fr.mathworks.com/help/images/interactive-exploration-with-the-image-tool.html">MATLAB - Interactive Exploration with the Image Viewer App</a></p></li>
+<li><p><a class="reference external" href="https://www.mathworks.com/help/images/ref/imdistline.html">MATLAB - Distance tool</a></p></li>
+<li><p><a class="reference external" href="http://fr.mathworks.com/help/images/image-type-conversions.html">MATLAB - Image conversions</a></p></li>
+<li><p><a class="reference external" href="http://fr.mathworks.com/help/images/linear-filtering.html">MATLAB - Image filtering</a></p></li>
+<li><p><a class="reference external" href="https://www.mathworks.com/help/images/ref/cpselect.html">MATLAB - Control Point Selection Tool</a></p></li>
+<li><p><a class="reference external" href="https://www.mathworks.com/help/images/ref/cp2tform.html">MATLAB - Spatial transformation from control point pairs</a></p></li>
+<li><p><a class="reference external" href="https://www.mathworks.com/help/images/ref/edge.html">MATLAB - Edge detection</a></p></li>
+</ul>
+</section>
+<section id="authors">
+<h2>Authors<a class="headerlink" href="#authors" title="Link to this heading"></a></h2>
+<p>Written by D. Mercier [1] and C. Zambaldi [1].</p>
+<p>[1] Max-Planck-Institut für Eisenforschung, 40237 Düsseldorf, Germany</p>
+</section>
+<section id="acknowledgements">
+<h2>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading"></a></h2>
+<p>Parts of this work were supported under the NSF/DFG Materials
+World Network program (DFG ZA 523/3-1 and NSF-DMR-1108211).</p>
+</section>
+<section id="keywords">
+<h2>Keywords<a class="headerlink" href="#keywords" title="Link to this heading"></a></h2>
+<p>MATLAB ; Graphical User Interface (GUI) ; Grain Boundaries ; Polycrystalline Metals ;
+Grain Boundary Inclination ; Serial Polishing ; Scanning Electron Microscope (SEM).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="applications.html" class="btn btn-neutral float-left" title="STABiX applications and examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="references.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

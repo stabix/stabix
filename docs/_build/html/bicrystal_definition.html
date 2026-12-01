@@ -1,0 +1,220 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bicrystal Definition &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Strain Transfer Across Grain Boundaries" href="slip_transmission.html" />
+    <link rel="prev" title="Getting started" href="getting_started.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Bicrystal Definition</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#crystallographic-properties-of-a-bicrystal">Crystallographic properties of a bicrystal</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Bicrystal Definition</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/bicrystal_definition.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bicrystal-definition">
+<h1>Bicrystal Definition<a class="headerlink" href="#bicrystal-definition" title="Link to this heading"></a></h1>
+<section id="crystallographic-properties-of-a-bicrystal">
+<h2>Crystallographic properties of a bicrystal<a class="headerlink" href="#crystallographic-properties-of-a-bicrystal" title="Link to this heading"></a></h2>
+<p>A bicrystal is formed by two adjacent crystals separated by a grain boundary.</p>
+<p><strong>Five macroscopic degrees of freedom are required to characterize a grain boundary</strong> <a class="footnote-reference brackets" href="#priester-2013" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#randle-2001" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#randle-2005" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#suttonballuffi-1995" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>3 for the rotation between the two crystals;</p></li>
+<li><p>2 for the orientation of the grain-boundary plane, defined by its normal <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ul>
+</div></blockquote>
+<p>The rotation between the two crystals is defined by the rotation angle <span class="math notranslate nohighlight">\(\omega\)</span> and the rotation axis common to both crystals <span class="math notranslate nohighlight">\([uvw]\)</span>.</p>
+<p>Using the orientation matrices of both crystals obtained from EBSD measurements,
+the misorientation or disorientation matrix <span class="math notranslate nohighlight">\((\Delta g)\)</span>
+or <span class="math notranslate nohighlight">\((\Delta g_\text{d})\)</span> is calculated <a class="footnote-reference brackets" href="#randleengler-2000" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#morawiec-2004" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-misorientation-matrix">
+<span class="eqno">(1)<a class="headerlink" href="#equation-misorientation-matrix" title="Link to this equation"></a></span>\[\Delta g = g_\text{B}g_\text{A}^{-1} = g_\text{A}g_\text{B}^{-1}\]</div>
+<div class="math notranslate nohighlight" id="equation-disorientation">
+<span class="eqno">(2)<a class="headerlink" href="#equation-disorientation" title="Link to this equation"></a></span>\[\Delta g_\text{d} = (g_\text{B}*CS)(CS^{-1}*g_\text{A}^{-1}) = (g_\text{A}*CS)(CS^{-1}*g_\text{B}^{-1})\]</div>
+</div></blockquote>
+<p>Disorientation describes the misorientation with the smallest possible rotation angle and <span class="math notranslate nohighlight">\(CS\)</span> denotes one of the symmetry operators for the material <a class="footnote-reference brackets" href="#kocks-2000" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p>The MATLAB function used to set the symmetry operators is: <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/sym_operators.m">sym_operators.m</a>.</p>
+<p>The orientation matrix <span class="math notranslate nohighlight">\(g\)</span> of a crystal is calculated from the Euler angles (<span class="math notranslate nohighlight">\(\phi_{1}\)</span>, <span class="math notranslate nohighlight">\(\Phi\)</span>, <span class="math notranslate nohighlight">\(\phi_{2}\)</span>) using the following equation:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-orientation-matrix">
+<span class="eqno">(3)<a class="headerlink" href="#equation-orientation-matrix" title="Link to this equation"></a></span>\[\begin{split}g =
+\begin{pmatrix}
+\cos(\phi_{1})\cos(\phi_{2})-\sin(\phi_{1})\sin(\phi_{2})\cos(\Phi)  &amp; \sin(\phi_{1})\cos(\phi_{2})+\cos(\phi_{1})\sin(\phi_{2})\cos(\Phi)  &amp; \sin(\phi_{2})\sin(\Phi) \\
+-\cos(\phi_{1})\sin(\phi_{2})-\sin(\phi_{1})\cos(\phi_{2})\cos(\Phi) &amp; -\sin(\phi_{1})\sin(\phi_{2})+\cos(\phi_{1})\cos(\phi_{2})\cos(\Phi) &amp; \cos(\phi_{2})\sin(\Phi) \\
+\sin(\phi_{1})\sin(\Phi)                                          &amp; -\cos(\phi_{1})\sin(\Phi)                                         &amp; \cos(\Phi) \\
+\end{pmatrix}\end{split}\]</div>
+</div></blockquote>
+<p>The orientation of a crystal (Euler angles) can be determined via electron backscatter diffraction (EBSD) measurement or via transmission electron microscopy (TEM).</p>
+<p>The MATLAB function used to generate random Euler angles is: <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/randBunges.m">randBunges.m</a>.</p>
+<p>The MATLAB function used to calculate the orientation matrix from Euler angles is: <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/eulers2g.m">eulers2g.m</a>.</p>
+<p>The MATLAB function used to calculate Euler angles from the orientation matrix is: <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/g2eulers.m">g2eulers.m</a>.</p>
+<p>From this misorientation matrix (<span class="math notranslate nohighlight">\(\Delta g\)</span>), the rotation angle (<span class="math notranslate nohighlight">\(\omega\)</span>) and the rotation axis <span class="math notranslate nohighlight">\([u, v, w]\)</span> can be obtained using the following equations:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-misorientation-angle">
+<span class="eqno">(4)<a class="headerlink" href="#equation-misorientation-angle" title="Link to this equation"></a></span>\[\omega = \cos^{-1}((tr(\Delta g)-1)/2)\]</div>
+<div class="math notranslate nohighlight" id="equation-misorientation-axis">
+<span class="eqno">(5)<a class="headerlink" href="#equation-misorientation-axis" title="Link to this equation"></a></span>\[\begin{split}u = \Delta g_{23} - \Delta g_{32} \\
+    v = \Delta g_{31} - \Delta g_{13} \\
+    w = \Delta g_{12} - \Delta g_{21}\end{split}\]</div>
+</div></blockquote>
+<p>The MATLAB function used to calculate the misorientation angle is: <a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystallo/misorientation.m">misorientation.m</a>.</p>
+<p>The grain-boundary plane normal <span class="math notranslate nohighlight">\(n\)</span> can be determined from the grain-boundary trace angle <span class="math notranslate nohighlight">\(\alpha\)</span> and the grain-boundary inclination <span class="math notranslate nohighlight">\(\beta\)</span>.</p>
+<p>The grain boundary trace angle is obtained through the EBSD measurements (grain boundary endpoints coordinates) and the
+<a class="reference external" href="https://stabix.readthedocs.io/en/latest/gui_gbinc.html">grain boundary inclination</a> can be assessed
+by serial polishing (chemical-mechanical polishing or FIB sectioning), either parallel or perpendicular to the surface of the sample (see <a class="reference internal" href="#gb-inc-calc"><span class="std std-numref">Figure 5</span></a>).</p>
+<figure class="align-center" id="scheme-bicrystal">
+<a class="reference internal image-reference" href="_images/bicrystal.png"><img alt="_images/bicrystal.png" height="288" src="_images/bicrystal.png" width="338" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 4 </span><span class="caption-text"><em>Schematic of a bicrystal.</em></span><a class="headerlink" href="#scheme-bicrystal" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="gb-inc-calc">
+<a class="reference internal image-reference" href="_images/gui_gb_inc.png"><img alt="_images/gui_gb_inc.png" height="458" src="_images/gui_gb_inc.png" width="760" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 5 </span><span class="caption-text"><em>Screenshot of the MATLAB GUI used to calculate grain-boundary inclination.</em></span><a class="headerlink" href="#gb-inc-calc" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="kocks-2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">1</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="http://www.cambridge.org/gb/academic/subjects/engineering/materials-science/texture-and-anisotropy-preferred-orientations-polycrystals-and-their-effect-materials-properties">U.F. Kocks et al., “Texture and Anisotropy: Preferred Orientations in Polycrystals and Their Effect on Materials Properties.” Cambridge University Press (2000).</a></p>
+</aside>
+<aside class="footnote brackets" id="morawiec-2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">2</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="http://www.springer.com/materials/book/978-3-540-40734-8">A. Morawiec, “Orientations and Rotations: Computations in Crystallographic Textures.”, Springer, 2004.</a></p>
+</aside>
+<aside class="footnote brackets" id="priester-2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">3</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="http://www.springer.com/materials/surfaces+interfaces/book/978-94-007-4968-9">L. Priester, “Grain Boundaries: From Theory to Engineering.”, Springer Series in Materials Science (2013).</a></p>
+</aside>
+<aside class="footnote brackets" id="randleengler-2000" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">4</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1201/9781482287479">V. Randle and O. Engler, “Introduction to Texture Analysis : Macrotexture, Microtexture and Orientation Mapping.”, CRC Press (2000).</a></p>
+</aside>
+<aside class="footnote brackets" id="randle-2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">5</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/S1359-6462(01)00975-7">V. Randle, “A methodology for grain boundary plane assessment by single-section trace analysis.”, Scripta Mater., 2001, 44, pp. 2789-2794.</a></p>
+</aside>
+<aside class="footnote brackets" id="randle-2005" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">6</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1111/j.1365-2818.2006.01575.x">V. Randle, “Five-parameter’ analysis of grain boundary networks by electron backscatter diffraction.”, J. Microscopy, 2005, 222, pp. 69-75.</a></p>
+</aside>
+<aside class="footnote brackets" id="suttonballuffi-1995" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">7</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="http://ukcatalogue.oup.com/product/9780199211067.do">A.P. Sutton and R.W. Balluffi, “Interfaces in Crystalline Materials.”, OUP Oxford (1995).</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="getting_started.html" class="btn btn-neutral float-left" title="Getting started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="slip_transmission.html" class="btn btn-neutral float-right" title="Strain Transfer Across Grain Boundaries" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

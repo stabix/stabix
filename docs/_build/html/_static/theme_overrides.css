@@ -1,0 +1,7 @@
+.wy-nav-content {
+    max-width: none;
+}
+
+.rst-content div.math {
+    overflow-x: auto;
+}

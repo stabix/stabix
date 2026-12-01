@@ -1,0 +1,886 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strain Transfer Across Grain Boundaries &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Fatigue and Crack Path Ranking" href="fatigue_crack.html" />
+    <link rel="prev" title="Bicrystal Definition" href="bicrystal_definition.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Strain Transfer Across Grain Boundaries</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#geometrical-criteria">Geometrical Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#stress-criteria">Stress Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#combination-of-criteria">Combination of Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#relationships-between-slip-transmission-criteria">Relationships between slip transmission criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slip-transmission-parameters-implemented-in-the-stabix-toolbox">Slip transmission parameters implemented in the STABiX toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slip-and-twin-systems-implemented-in-the-stabix-toolbox">Slip and twin systems implemented in the STABiX toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#effects-of-number-of-slip-systems-on-slip-transmission">Effects of number of slip systems on slip transmission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Strain Transfer Across Grain Boundaries</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/slip_transmission.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="strain-transfer-across-grain-boundaries">
+<h1>Strain Transfer Across Grain Boundaries<a class="headerlink" href="#strain-transfer-across-grain-boundaries" title="Link to this heading"></a></h1>
+<p>Strain transfer across grain boundaries can be described by the following four mechanisms (see <a class="reference internal" href="#sutton-balluffi"><span class="std std-numref">Figure 6</span></a>) <a class="footnote-reference brackets" href="#limraj-1985-1" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>37<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#suttonballuffi-1995" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>58<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#zaefferer-2003" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>67<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#priester-2013" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>48<span class="fn-bracket">]</span></a>:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>direct transmission with slip systems having the same Burgers vector, and the grain boundary is transparent to dislocations (no strengthening effect) (<a class="reference internal" href="#sutton-balluffi"><span class="std std-numref">Figure 6</span></a>-a);</p></li>
+<li><p>direct transmission, but slip systems have different Burgers vectors (leaving a residual boundary dislocation) (<a class="reference internal" href="#sutton-balluffi"><span class="std std-numref">Figure 6</span></a>-b);</p></li>
+<li><p>indirect transmission, and slip systems have different Burgers vectors (leaving a residual boundary dislocation) (<a class="reference internal" href="#sutton-balluffi"><span class="std std-numref">Figure 6</span></a>-c);</p></li>
+<li><p>no transmission and the grain boundary acts as an impenetrable boundary, which implies stress accumulations, localized rotations, pile-up of dislocations… (<a class="reference internal" href="#sutton-balluffi"><span class="std std-numref">Figure 6</span></a>-d).</p></li>
+</ol>
+</div></blockquote>
+<figure class="align-center" id="sutton-balluffi">
+<a class="reference internal image-reference" href="_images/slip_transfer.png"><img alt="_images/slip_transfer.png" height="331" src="_images/slip_transfer.png" width="406" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 6 </span><span class="caption-text"><em>Possible strain transfer across grain boundaries (GB) from Sutton and Balluffi.</em></span><a class="headerlink" href="#sutton-balluffi" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Several authors have proposed slip-transfer parameters based on modeling or experiments over the past 60 years.
+A non-exhaustive list of these criteria is given below, including geometrical parameters,
+stress and energetic functions, and recent combinations of the previous parameters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The parameters on this page describe <strong>plasticity transmission</strong> across grain boundaries.
+Their use to rank potential <strong>crack paths</strong> (e.g. the <span class="math notranslate nohighlight">\(\chi\)</span> factor, fatigue indicator parameters) is covered in <a class="reference internal" href="fatigue_crack.html"><span class="doc">Fatigue and Crack Path Ranking</span></a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following criteria are mostly used to quantify slip transmission across
+grain boundaries in single-phase bicrystals. For bimetal interfaces,
+stress-based criteria appear more relevant than geometrical criteria
+because much higher stresses are required for slip transmission <a class="footnote-reference brackets" href="#hunter-2017" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>26<span class="fn-bracket">]</span></a>.</p>
+</div>
+<section id="geometrical-criteria">
+<h2>Geometrical Criteria<a class="headerlink" href="#geometrical-criteria" title="Link to this heading"></a></h2>
+<p>Based on numerous investigations of dislocation-grain boundary interactions,
+quantitative geometrical expressions describing the slip transmission mechanisms have been developed.
+A non-exhaustive list of geometrical criteria is detailed subsequently.
+The geometry of a slip-transfer event is commonly described by the schematic
+shown in <a class="reference internal" href="#sliptransmissionscheme"><span class="std std-numref">Figure 7</span></a>.
+<span class="math notranslate nohighlight">\(\kappa\)</span> is the angle between slip directions, <span class="math notranslate nohighlight">\(\theta\)</span>
+is the angle between the two slip plane intersections with the grain boundary,
+<span class="math notranslate nohighlight">\(\psi\)</span> is the angle between slip plane normal directions, <span class="math notranslate nohighlight">\(\gamma\)</span>
+is the angle between the direction of incoming slip and the plane normal of outgoing slip,
+and <span class="math notranslate nohighlight">\(\delta\)</span> is between the direction of outgoing slip and the plane normal of incoming slip.
+<span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(d\)</span> and <span class="math notranslate nohighlight">\(l\)</span> are respectively the slip plane normals,
+slip directions and the lines of intersection of the slip plane and the grain boundary.
+<span class="math notranslate nohighlight">\(\vec b\)</span> is the Burgers vector of the slip plane and <span class="math notranslate nohighlight">\(\vec b_\text r\)</span>
+is the residual Burgers vector of the residual dislocation at the grain boundary.
+The subscripts <span class="math notranslate nohighlight">\(\text{in}\)</span> and <span class="math notranslate nohighlight">\(\text{out}\)</span> refer to the incoming and outgoing slip systems, respectively.</p>
+<figure class="align-center" id="sliptransmissionscheme">
+<a class="reference internal image-reference" href="_images/slip_transmission_scheme2.png"><img alt="_images/slip_transmission_scheme2.png" height="344" src="_images/slip_transmission_scheme2.png" width="587" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 7 </span><span class="caption-text"><em>Geometrical description of the slip transfer.</em></span><a class="headerlink" href="#sliptransmissionscheme" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(N\)</span> <strong>factor from Livingston and Chalmers in 1957</strong> <a class="footnote-reference brackets" href="#livingstonchalmers-1957" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>39<span class="fn-bracket">]</span></a></p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-n-factor">
+<span class="eqno">(6)<a class="headerlink" href="#equation-n-factor" title="Link to this equation"></a></span>\[N = (\vec n_\text{in} \cdot \vec n_\text{out})(\vec d_\text{in} \cdot \vec d_\text{out}) + (\vec n_\text{in} \cdot \vec d_\text{out})(\vec n_\text{out} \cdot \vec d_\text{in})\]</div>
+<div class="math notranslate nohighlight" id="equation-n-factor-angle">
+<span class="eqno">(7)<a class="headerlink" href="#equation-n-factor-angle" title="Link to this equation"></a></span>\[N = \cos(\psi) \cdot \cos(\kappa) + \cos(\gamma) \cdot \cos(\delta)\]</div>
+</div></blockquote>
+<p>Many authors have used this criterion to analyze slip transmission <a class="footnote-reference brackets" href="#hauserchalmers-1961" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>23<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#davis-1966" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#hookhirth-1967-1" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>24<span class="fn-bracket">]</span></a>,
+<a class="footnote-reference brackets" href="#hookhirth-1967-2" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#shen-1986" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>53<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#shen-1988" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>54<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-1" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>34<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-2" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#clark-1992" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#ueda-2002" id="id16" role="doc-noteref"><span class="fn-bracket">[</span>60<span class="fn-bracket">]</span></a>.
+Pond et al. proposed computing this geometric criterion for hexagonal metals using Frank’s method <a class="footnote-reference brackets" href="#pond-1986" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>47<span class="fn-bracket">]</span></a>.</p>
+<p>The MATLAB function used to calculate the N factor is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/N_factor.m">N_factor.m</a></p>
+</li>
+<li><p><span class="math notranslate nohighlight">\(LRB\)</span> <strong>factor from Shen et al. in 1986</strong> <a class="footnote-reference brackets" href="#shen-1986" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>53<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#shen-1988" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>54<span class="fn-bracket">]</span></a></p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-lrb-factor">
+<span class="eqno">(8)<a class="headerlink" href="#equation-lrb-factor" title="Link to this equation"></a></span>\[LRB = (\vec l_\text{in} \cdot \vec l_\text{out})(\vec d_\text{in} \cdot \vec d_\text{out})\]</div>
+<div class="math notranslate nohighlight" id="equation-lrb-factor-angle">
+<span class="eqno">(9)<a class="headerlink" href="#equation-lrb-factor-angle" title="Link to this equation"></a></span>\[LRB = \cos(\theta) \cdot \cos(\kappa)\]</div>
+</div></blockquote>
+<p>The original notation of this <span class="math notranslate nohighlight">\(LRB\)</span> factor is <span class="math notranslate nohighlight">\(M\)</span>,
+but unfortunately this notation is often used for the Taylor factor <a class="footnote-reference brackets" href="#bieler-2014" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.
+Pond et al. proposed computing this geometric criterion for hexagonal metals using Frank’s method <a class="footnote-reference brackets" href="#pond-1986" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>47<span class="fn-bracket">]</span></a>.
+Recently, Spearot and Sangid have plotted this parameter as a function of
+the misorientation of the bicrystal using atomistic simulations <a class="footnote-reference brackets" href="#spearotsangid-2014" id="id22" role="doc-noteref"><span class="fn-bracket">[</span>57<span class="fn-bracket">]</span></a>.</p>
+<p><a class="footnote-reference brackets" href="#lee-1989" id="id23" role="doc-noteref"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-1" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>34<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-2" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#clark-1992" id="id26" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#kehagias-1995" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>30<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#kehagias-1996" id="id28" role="doc-noteref"><span class="fn-bracket">[</span>31<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#ashmawi-2001" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#gemperle-2004" id="id30" role="doc-noteref"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></a>,
+<a class="footnote-reference brackets" href="#gemperlova-2004" id="id31" role="doc-noteref"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#shi-2011" id="id32" role="doc-noteref"><span class="fn-bracket">[</span>55<span class="fn-bracket">]</span></a> mentioned this geometrical parameter in their respective studies as a condition for slip transmission.</p>
+<p>The inclination of the grain boundary (<span class="math notranslate nohighlight">\(\beta\)</span>) is required to evaluate
+this factor and the <span class="math notranslate nohighlight">\(LRB\)</span> or <span class="math notranslate nohighlight">\(M\)</span> factor should be maximized.</p>
+<p>The MATLAB function used to calculate the LRB factor is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/LRB_parameter.m">LRB_parameter.m</a></p>
+</li>
+<li><p>The <span class="math notranslate nohighlight">\(\chi\)</span> <strong>factor from Jiménez et al.</strong> <a class="footnote-reference brackets" href="#jimenez-2019" id="id33" role="doc-noteref"><span class="fn-bracket">[</span>64<span class="fn-bracket">]</span></a> is a crack-path ranking parameter
+rather than a plasticity-transmission criterion; it is described in <a class="reference internal" href="fatigue_crack.html"><span class="doc">Fatigue and Crack Path Ranking</span></a>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(m'\)</span> <strong>parameter from Luster and Morris in 1995</strong> <a class="footnote-reference brackets" href="#lustermorris-1995" id="id34" role="doc-noteref"><span class="fn-bracket">[</span>40<span class="fn-bracket">]</span></a></p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-m-prime">
+<span class="eqno">(10)<a class="headerlink" href="#equation-m-prime" title="Link to this equation"></a></span>\[m' = (\vec n_\text{in} \cdot \vec n_\text{out})(\vec d_\text{in} \cdot \vec d_\text{out})\]</div>
+<div class="math notranslate nohighlight" id="equation-m-prime-angle">
+<span class="eqno">(11)<a class="headerlink" href="#equation-m-prime-angle" title="Link to this equation"></a></span>\[m' = \cos(\psi) \cdot \cos(\kappa)\]</div>
+</div></blockquote>
+<p>Many authors found that this <span class="math notranslate nohighlight">\(m'\)</span> parameter, which takes into account the degree of coplanarity of slip systems, is promising
+to predict slip transmission <a class="footnote-reference brackets" href="#wangngan-2004" id="id35" role="doc-noteref"><span class="fn-bracket">[</span>63<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#wongan-2004" id="id36" role="doc-noteref"><span class="fn-bracket">[</span>66<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#britton-2009" id="id37" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#bieler-2009" id="id38" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#bieler-2014" id="id39" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a> , <a class="footnote-reference brackets" href="#guo-2014" id="id40" role="doc-noteref"><span class="fn-bracket">[</span>21<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#wang-2014" id="id41" role="doc-noteref"><span class="fn-bracket">[</span>61<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#guo-2015" id="id42" role="doc-noteref"><span class="fn-bracket">[</span>22<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#nervo-2016" id="id43" role="doc-noteref"><span class="fn-bracket">[</span>44<span class="fn-bracket">]</span></a>.
+Both <span class="math notranslate nohighlight">\(m'\)</span> and <span class="math notranslate nohighlight">\(LRB\)</span> can be easily assessed in computational experiments <a class="footnote-reference brackets" href="#bieler-2014" id="id44" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.
+This <span class="math notranslate nohighlight">\(m'\)</span> factor should be maximized (<span class="math notranslate nohighlight">\(1\)</span> means grain boundary
+is transparent and <span class="math notranslate nohighlight">\(0\)</span> means grain boundary is an impenetrable boundary).
+Negative values of the <span class="math notranslate nohighlight">\(m'\)</span> factor mean that slip directions or slip-plane normals point in different directions.
+A value of <span class="math notranslate nohighlight">\(-1\)</span> for the <span class="math notranslate nohighlight">\(m'\)</span> factor means that grain boundary is transparent, but slip transmission may not occur, given different slip directions.</p>
+<blockquote>
+<div><figure class="align-center" id="mprime-values">
+<a class="reference internal image-reference" href="_images/mprime_values.png"><img alt="_images/mprime_values.png" height="360" src="_images/mprime_values.png" width="480" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 8 </span><span class="caption-text"><em>Distribution of the m’ parameter as a function of angle values.</em></span><a class="headerlink" href="#mprime-values" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="mprime-values-vs-misorientation">
+<a class="reference internal image-reference" href="_images/mprime_values_vs_misorientation.png"><img alt="_images/mprime_values_vs_misorientation.png" height="312" src="_images/mprime_values_vs_misorientation.png" width="1626" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 9 </span><span class="caption-text"><em>Distributions of maximum m’ parameter values calculated for a) basal vs basal slip systems,
+b) basal vs prismatic &lt;a&gt; slip systems and c) prismatic &lt;a&gt; vs prismatic &lt;a&gt;
+slip systems as a function of misorientation angle.</em></span><a class="headerlink" href="#mprime-values-vs-misorientation" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div></blockquote>
+<p>The MATLAB function used to calculate maximum slip-transmission parameter values as a function of bicrystal misorientation is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/plot_Max-mprime_values_VS_misor.m">plot_Max-mprime_values_VS_misor</a></p>
+<blockquote>
+<div><figure class="align-center" id="specialslipalignment">
+<a class="reference internal image-reference" href="_images/specialSlipAlignment.png"><img alt="_images/specialSlipAlignment.png" height="313" src="_images/specialSlipAlignment.png" width="669" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 10 </span><span class="caption-text"><em>Example of special slip alignments giving a negative value of the m’ parameter.
+The concept of incoming slip in the right example is thus absurd.</em></span><a class="headerlink" href="#specialslipalignment" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>A resistance factor of the grain boundary can be described by the following equation:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-resistance-factor">
+<span class="eqno">(12)<a class="headerlink" href="#equation-resistance-factor" title="Link to this equation"></a></span>\[GB_\text{resfac} = 1 - m'\]</div>
+</div></blockquote>
+</div></blockquote>
+<p>This factor is equal to <span class="math notranslate nohighlight">\(0\)</span> when the grain boundary is transparent to dislocations.
+This implies an <span class="math notranslate nohighlight">\(m'\)</span> parameter equal to <span class="math notranslate nohighlight">\(1\)</span> (perfectly aligned slip systems).</p>
+<p>The MATLAB function used to calculate the m’ parameter is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/mprime.m">mprime.m</a></p>
+</li>
+<li><dl>
+<dt><span class="math notranslate nohighlight">\(\vec b_\text r\)</span> <strong>the residual Burgers vector</strong> <a class="footnote-reference brackets" href="#marcinkowski-1970" id="id45" role="doc-noteref"><span class="fn-bracket">[</span>42<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#bollmann-1970" id="id46" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#limraj-1985-1" id="id47" role="doc-noteref"><span class="fn-bracket">[</span>37<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#limraj-1985-2" id="id48" role="doc-noteref"><span class="fn-bracket">[</span>38<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#clark-1989" id="id49" role="doc-noteref"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-2" id="id50" role="doc-noteref"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#clark-1992" id="id51" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>.</dt><dd><div class="math notranslate nohighlight" id="equation-residual-burgers-vector">
+<span class="eqno">(13)<a class="headerlink" href="#equation-residual-burgers-vector" title="Link to this equation"></a></span>\[\vec b_\text{r} = \vec g_\text{in}\cdot\vec b_\text{in} - \vec g_\text{out}\cdot\vec b_\text{out}\]</div>
+</dd>
+</dl>
+<p>The magnitude of this residual Burgers vector should be minimized.</p>
+<p>Shirokoff et al., Kehagias et al., and Kacher et al. used the residual Burgers vector as a criterion to analyse slip transmission in cp-Ti (HCP)
+<a class="footnote-reference brackets" href="#shirokoff-1993" id="id52" role="doc-noteref"><span class="fn-bracket">[</span>56<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#kehagias-1995" id="id53" role="doc-noteref"><span class="fn-bracket">[</span>30<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#kehagias-1996" id="id54" role="doc-noteref"><span class="fn-bracket">[</span>31<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#kacherrobertson-2014" id="id55" role="doc-noteref"><span class="fn-bracket">[</span>29<span class="fn-bracket">]</span></a>,
+Lagow et al. in Mo (BCC) <a class="footnote-reference brackets" href="#lagow-2001" id="id56" role="doc-noteref"><span class="fn-bracket">[</span>32<span class="fn-bracket">]</span></a>, Gemperle et al. and Gemperlova et al. in FeSi (BCC) <a class="footnote-reference brackets" href="#gemperle-2004" id="id57" role="doc-noteref"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#gemperlova-2004" id="id58" role="doc-noteref"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></a>,
+Kacher et al. in 304 stainless steel (FCC) <a class="footnote-reference brackets" href="#kacherrobertson-2012" id="id59" role="doc-noteref"><span class="fn-bracket">[</span>28<span class="fn-bracket">]</span></a>, and Jacques et al. for semiconductors <a class="footnote-reference brackets" href="#jacques-1990" id="id60" role="doc-noteref"><span class="fn-bracket">[</span>27<span class="fn-bracket">]</span></a>.</p>
+<p>Misra and Gibala used the residual Burgers vector to analyze slip across an FCC/BCC interphase boundary <a class="footnote-reference brackets" href="#misragibala-1999" id="id61" role="doc-noteref"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></a>.</p>
+<p>Patriarca et al. demonstrated for BCC material the role of the residual Burgers vector in predicting slip transmission,
+by analysing strain field across GBs determined by digital image correlation <a class="footnote-reference brackets" href="#patriarca-2013" id="id62" role="doc-noteref"><span class="fn-bracket">[</span>46<span class="fn-bracket">]</span></a>.</p>
+<p>As explained by Abuzaid et al., to give a physical meaning of the residual Burgers vector calculation, it is important to check the sign of the inner product between the slip
+direction and the vector defining the normal to the grain boundary plane. A positive result for such inner product indicates that the slip direction is incident
+relative to the grain boundary and a negative inner product indicates that transmission occurs <a class="footnote-reference brackets" href="#abuzaid-2012" id="id63" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p>The MATLAB function used to calculate the residual Burgers vector is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/residual_Burgers_vector.m">residual_Burgers_vector.m</a></p>
+</li>
+<li><p><strong>The misorientation or disorientation</strong> (<span class="math notranslate nohighlight">\(\Delta g\)</span> or <span class="math notranslate nohighlight">\(\Delta g_\text d\)</span>)  <a class="footnote-reference brackets" href="#austchen-1954" id="id64" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#clarkchalmers-1954" id="id65" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#wongan-2004" id="id66" role="doc-noteref"><span class="fn-bracket">[</span>66<span class="fn-bracket">]</span></a></p>
+<p>Early bicrystal-deformation experiments in 1954 showed that the yield stress and the rate of work hardening
+increased with the orientation difference between the crystals <a class="footnote-reference brackets" href="#austchen-1954" id="id67" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#clarkchalmers-1954" id="id68" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>.</p>
+<p>Some authors demonstrated a strong correlation between misorientation between grains in a bicrystal and the grain boundary energy through
+crystal plasticity finite element modeling and
+molecular dynamics simulations <a class="footnote-reference brackets" href="#suttonballuffi-1995" id="id69" role="doc-noteref"><span class="fn-bracket">[</span>58<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#ma-2006" id="id70" role="doc-noteref"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#li-2009" id="id71" role="doc-noteref"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#bachurin-2010" id="id72" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#sangid-2011" id="id73" role="doc-noteref"><span class="fn-bracket">[</span>50<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#sangid-2012" id="id74" role="doc-noteref"><span class="fn-bracket">[</span>51<span class="fn-bracket">]</span></a>.
+Some authors studied the stability of grain boundaries by the calculations
+of energy difference vs. misorientation angle through the hexagonal c-axis/a-axis <a class="footnote-reference brackets" href="#faraoun-2006" id="id75" role="doc-noteref"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></a>.</p>
+<p>The misorientation and disorientation equations are given in the
+<a class="reference external" href="https://stabix.readthedocs.io/en/latest/bicrystal_definition.html">crystallographic properties of a bicrystal.</a></p>
+<p>The MATLAB function used to calculate the misorientation angle is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystallo/misorientation.m">misorientation.m</a></p>
+</li>
+<li><p><span class="math notranslate nohighlight">\(\lambda\)</span> <strong>function from Werner and Prantl in 1990</strong> <a class="footnote-reference brackets" href="#werner-1990" id="id76" role="doc-noteref"><span class="fn-bracket">[</span>65<span class="fn-bracket">]</span></a></p>
+<p>With this function, slip transmission is expected to occur only when the angle <span class="math notranslate nohighlight">\(\psi\)</span> between
+slip plane normal directions is lower than a given critical value (<span class="math notranslate nohighlight">\(\psi_c = 15°\)</span>) and
+the angle <span class="math notranslate nohighlight">\(\kappa\)</span> between slip directions is lower than a given critical value (<span class="math notranslate nohighlight">\(\kappa_c = 45°\)</span>).</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-lambda-function">
+<span class="eqno">(14)<a class="headerlink" href="#equation-lambda-function" title="Link to this equation"></a></span>\[\lambda = \cos\left(\frac{90°}{\psi_c}\arccos(\vec n_\text{in} \cdot \vec n_\text{out})\right)\cos\left(\frac{90°}{\kappa_c}\arccos(\vec d_\text{in} \cdot \vec d_\text{out})\right)\]</div>
+<div class="math notranslate nohighlight" id="equation-lambda-function-ang">
+<span class="eqno">(15)<a class="headerlink" href="#equation-lambda-function-ang" title="Link to this equation"></a></span>\[\lambda = \cos\left(\frac{90° \psi}{\psi_c}\right)\cos\left(\frac{90° \kappa}{\kappa_c}\right)\]</div>
+</div></blockquote>
+<p>The MATLAB function used to calculate the <span class="math notranslate nohighlight">\(\lambda\)</span> function is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/lambda.m">lambda.m</a></p>
+<p>The authors proposed to plot pseudo-3D view of the <span class="math notranslate nohighlight">\(\lambda\)</span> map (see Figures 5 and 6) using the following equation <a class="footnote-reference brackets" href="#werner-1990" id="id77" role="doc-noteref"><span class="fn-bracket">[</span>65<span class="fn-bracket">]</span></a>:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-3dmap-lambda-function">
+<span class="eqno">(16)<a class="headerlink" href="#equation-3dmap-lambda-function" title="Link to this equation"></a></span>\[\lambda = \sum\limits_{\alpha=1}^N \sum\limits_{\beta=1}^N \cos\left(\frac{90°}{\psi_c}\arccos(\vec n_{\text{in},\alpha} \cdot \vec n_{\text{out},\beta})\right)\cos\left(\frac{90°}{\kappa_c}\arccos(\vec d_{\text{in},\alpha} \cdot \vec d_{\text{out},\beta})\right)\]</div>
+</div></blockquote>
+<p>Here, <span class="math notranslate nohighlight">\(N\)</span> is the number of slip systems in each adjacent grain.</p>
+<blockquote>
+<div><figure class="align-center" id="lambda-fcc-fcc">
+<a class="reference internal image-reference" href="_images/lambda_fcc-fcc.png"><img alt="_images/lambda_fcc-fcc.png" height="210" src="_images/lambda_fcc-fcc.png" width="280" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 11 </span><span class="caption-text"><em>Pseudo-3D view of the lambda map for the FCC-FCC case.</em></span><a class="headerlink" href="#lambda-fcc-fcc" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="lambda-bcc-bcc">
+<a class="reference internal image-reference" href="_images/lambda_bcc-bcc.png"><img alt="_images/lambda_bcc-bcc.png" height="210" src="_images/lambda_bcc-bcc.png" width="280" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 12 </span><span class="caption-text"><em>Pseudo-3D view of the lambda map for the BCC-BCC case.</em></span><a class="headerlink" href="#lambda-bcc-bcc" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div></blockquote>
+<p>The MATLAB function used to plot a pseudo-3D view of the <span class="math notranslate nohighlight">\(\lambda\)</span> function is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/plots/lambda_plot_values.m">lambda_plot_values.m</a></p>
+<p>This function is modified by Beyerlein et al., using the angle <span class="math notranslate nohighlight">\(\theta\)</span> between the two slip plane intersections with the grain boundary, instead of using the angle <span class="math notranslate nohighlight">\(\psi\)</span> between the two
+slip plane normal directions <a class="footnote-reference brackets" href="#beyerlein-2012" id="id78" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-lambda-modified-function">
+<span class="eqno">(17)<a class="headerlink" href="#equation-lambda-modified-function" title="Link to this equation"></a></span>\[\lambda = \cos\left(\frac{90°}{\theta_c}\arccos(\vec l_\text{in} \cdot \vec l_\text{out})\right)\cos\left(\frac{90°}{\kappa_c}\arccos(\vec d_\text{in} \cdot \vec d_\text{out})\right)\]</div>
+<div class="math notranslate nohighlight" id="equation-lambda-modified-function-ang">
+<span class="eqno">(18)<a class="headerlink" href="#equation-lambda-modified-function-ang" title="Link to this equation"></a></span>\[\lambda = \cos\left(\frac{90° \theta}{\theta_c}\right)\cos\left(\frac{90° \kappa}{\kappa_c}\right)\]</div>
+</div></blockquote>
+<p>The MATLAB function used to calculate the modified <span class="math notranslate nohighlight">\(\lambda\)</span> function is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/lambda_modified.m">lambda_modified.m</a></p>
+</li>
+</ul>
+</section>
+<section id="stress-criteria">
+<h2>Stress Criteria<a class="headerlink" href="#stress-criteria" title="Link to this heading"></a></h2>
+<ul>
+<li><p><strong>Schmid Factor</strong> (<span class="math notranslate nohighlight">\(m\)</span>) <a class="footnote-reference brackets" href="#reid-1973" id="id79" role="doc-noteref"><span class="fn-bracket">[</span>49<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#seal-2012" id="id80" role="doc-noteref"><span class="fn-bracket">[</span>52<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#abuzaid-2012" id="id81" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+<p>Schmid’s law can be expressed by the following equation:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-schmid-factor">
+<span class="eqno">(19)<a class="headerlink" href="#equation-schmid-factor" title="Link to this equation"></a></span>\[\tau^i = \sigma : {S_0}^i\]</div>
+<div class="math notranslate nohighlight" id="equation-schmid-matrix">
+<span class="eqno">(20)<a class="headerlink" href="#equation-schmid-matrix" title="Link to this equation"></a></span>\[{S_0}^i = \vec d^i \otimes \vec n^i\]</div>
+</div></blockquote>
+<p><span class="math notranslate nohighlight">\(\sigma\)</span> is an arbitrary stress state and <span class="math notranslate nohighlight">\(\tau^i\)</span> the resolved shear stress on slip system <span class="math notranslate nohighlight">\(i\)</span>.
+<span class="math notranslate nohighlight">\({S_0}^i\)</span> is the Schmid matrix defined by the dyadic product of the slip plane normals
+<span class="math notranslate nohighlight">\(\vec n\)</span> and the slip directions <span class="math notranslate nohighlight">\(\vec d\)</span> of the slip system <span class="math notranslate nohighlight">\(i\)</span>.
+The Schmid factor, <span class="math notranslate nohighlight">\(m\)</span>, is defined as the ratio of the resolved shear stress <span class="math notranslate nohighlight">\(\tau^{i}\)</span> to a given uniaxial stress.</p>
+<p>Knowing the value of the highest Schmid factor of a given slip system for both grains
+in a bicrystal, Abuzaid et al. <a class="footnote-reference brackets" href="#abuzaid-2012" id="id82" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> proposed the following criterion:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-schmid-factor-gb">
+<span class="eqno">(21)<a class="headerlink" href="#equation-schmid-factor-gb" title="Link to this equation"></a></span>\[m_\text{GB} = m_\text{in} + m_\text{out}\]</div>
+</div></blockquote>
+<p>The subscripts <span class="math notranslate nohighlight">\(\text{GB}\)</span>, <span class="math notranslate nohighlight">\(\text{in}\)</span>, and <span class="math notranslate nohighlight">\(\text{out}\)</span>
+refer to the grain boundary, and the incoming and outgoing slip systems, respectively.
+This GB Schmid factor (<span class="math notranslate nohighlight">\(m_\text{GB}\)</span>) should be maximized.</p>
+<p>The MATLAB function used to calculate the Schmid factor is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystal_plasticity/resolved_shear_stress.m">resolved_shear_stress.m</a></p>
+</li>
+<li><p><strong>Generalized Schmid Factor</strong> (<span class="math notranslate nohighlight">\(GSF\)</span>) <a class="footnote-reference brackets" href="#reid-1973" id="id83" role="doc-noteref"><span class="fn-bracket">[</span>49<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#bieler-2014" id="id84" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a></p>
+<p>The generalized Schmid factor, which describes the shear stress on a given slip system, can be
+computed from any stress tensor <span class="math notranslate nohighlight">\(\sigma\)</span> based on the Frobenius norm of the tensor.</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-generalized-schmid-factor">
+<span class="eqno">(22)<a class="headerlink" href="#equation-generalized-schmid-factor" title="Link to this equation"></a></span>\[GSF = \vec d \cdot g \sigma g \cdot \vec n\]</div>
+</div></blockquote>
+<p><span class="math notranslate nohighlight">\(\vec n\)</span> and <span class="math notranslate nohighlight">\(\vec d\)</span> are respectively the slip plane normals and the slip directions
+of the slip system. Here, <span class="math notranslate nohighlight">\(g\)</span> is the orientation matrix for a given crystal.</p>
+<p>The MATLAB function used to calculate the generalized Schmid factor is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystal_plasticity/generalized_schmid_factor.m">generalized_schmid_factor.m</a></p>
+</li>
+<li><p><strong>Resolved Shear Stress</strong> (<span class="math notranslate nohighlight">\(\tau\)</span>) <a class="footnote-reference brackets" href="#lee-1989" id="id85" role="doc-noteref"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-1" id="id86" role="doc-noteref"><span class="fn-bracket">[</span>34<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lee-1990-2" id="id87" role="doc-noteref"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#clark-1992" id="id88" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#lagow-2001" id="id89" role="doc-noteref"><span class="fn-bracket">[</span>32<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#bieler-2009" id="id90" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>,  <a class="footnote-reference brackets" href="#dewald1-2007" id="id91" role="doc-noteref"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></a>, <a class="footnote-reference brackets" href="#dewald2-2007" id="id92" role="doc-noteref"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#dewald3-2011" id="id93" role="doc-noteref"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></a></p>
+<p>The resolved shear stress <span class="math notranslate nohighlight">\(\tau\)</span> acting on the outgoing slip system from the piled-up dislocations should be maximized.
+This criterion considers the local stress state.</p>
+<p>The resolved shear stress on the grain boundary should be minimized.</p>
+<p>For Shi and Zikry, the ratio of the resolved shear stress to the reference shear stress of the outgoing slip system
+(stress ratio) should be greater than a critical value (which is approximately 1) <a class="footnote-reference brackets" href="#shi-2011" id="id94" role="doc-noteref"><span class="fn-bracket">[</span>55<span class="fn-bracket">]</span></a>.</p>
+<p>For Li et al. and Gao et al. the resolved shear stress acting on the incoming
+dislocation on the slip plane must be larger than the critical penetration stress.
+From the energy point of view, only when the work by the external force on the
+incoming dislocation is greater than the summation of the GB energy
+and strain energy of GB dislocation debris, it is possible that the incoming
+dislocation can penetrate through the GB <a class="footnote-reference brackets" href="#li-2009" id="id95" role="doc-noteref"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#gao-2011" id="id96" role="doc-noteref"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></a>.</p>
+<p>It is possible to estimate the shear stress from the geometric factor <span class="math notranslate nohighlight">\(N\)</span> (Livingston and Chalmers):</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-shear-stress-n-factor">
+<span class="eqno">(23)<a class="headerlink" href="#equation-shear-stress-n-factor" title="Link to this equation"></a></span>\[\tau_{\text{in}} = \tau_{\text{out}} * N\]</div>
+</div></blockquote>
+<p>Where <span class="math notranslate nohighlight">\(\tau_{\text{out}}\)</span> is the shear stress at the head of the
+accumulated dislocations in their slip plane and <span class="math notranslate nohighlight">\(\tau_{\text{in}}\)</span>
+is the shear stress acting on the incoming slip system <a class="footnote-reference brackets" href="#livingstonchalmers-1957" id="id97" role="doc-noteref"><span class="fn-bracket">[</span>39<span class="fn-bracket">]</span></a>,
+<a class="footnote-reference brackets" href="#hookhirth-1967-1" id="id98" role="doc-noteref"><span class="fn-bracket">[</span>24<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#hookhirth-1967-2" id="id99" role="doc-noteref"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></a>.</p>
+<p>The MATLAB function used to calculate the resolved shear stress is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystal_plasticity/resolved_shear_stress.m">resolved_shear_stress.m</a></p>
+</li>
+</ul>
+</section>
+<section id="combination-of-criteria">
+<h2>Combination of Criteria<a class="headerlink" href="#combination-of-criteria" title="Link to this heading"></a></h2>
+<ul>
+<li><p><strong>Geometrical function weighted by the accumulated shear stress or the Schmid factor</strong> <a class="footnote-reference brackets" href="#bieler-2014" id="id101" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>:</p>
+<p>Bieler et al. proposed to weight slip transfer parameters by the sum of
+accumulated shear <span class="math notranslate nohighlight">\(\gamma\)</span> on each slip system, knowing the local stress tensor.
+From a crystal plasticity simulation, the accumulated shear is the total accumulated shear
+on each slip system for a given integration point.
+This leads to the following shear-informed version of a slip transfer parameter:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-shear-weighting-mprime">
+<span class="eqno">(24)<a class="headerlink" href="#equation-shear-weighting-mprime" title="Link to this equation"></a></span>\[m_{\gamma}^{'} = \frac{\sum_{\alpha} \sum_{\beta} m_{\alpha\beta}^{'} \left(\gamma^{\alpha} \gamma^{\beta} \right)}{\sum_{\alpha} \sum_{\beta} \left(\gamma^{\alpha} \gamma^{\beta} \right)}\]</div>
+<div class="math notranslate nohighlight" id="equation-shear-weighting-lrb">
+<span class="eqno">(25)<a class="headerlink" href="#equation-shear-weighting-lrb" title="Link to this equation"></a></span>\[LRB_{\gamma} = \frac{\sum_{\alpha} \sum_{\beta} LRB_{\alpha\beta}^{'} \left(\gamma^{\alpha} \gamma^{\beta} \right)}{\sum_{\alpha} \sum_{\beta} \left(\gamma^{\alpha} \gamma^{\beta} \right)}\]</div>
+<div class="math notranslate nohighlight" id="equation-shear-weighting-sum-cosines">
+<span class="eqno">(26)<a class="headerlink" href="#equation-shear-weighting-sum-cosines" title="Link to this equation"></a></span>\[s_{\gamma} = \frac{\sum_{\alpha} \sum_{\beta} s_{\alpha\beta}^{'} \left(\gamma^{\alpha} \gamma^{\beta} \right)}{\sum_{\alpha} \sum_{\beta} \left(\gamma^{\alpha} \gamma^{\beta} \right)}\]</div>
+<div class="math notranslate nohighlight" id="equation-sum-cosines">
+<span class="eqno">(27)<a class="headerlink" href="#equation-sum-cosines" title="Link to this equation"></a></span>\[s = \cos(\psi) \cdot \cos(\kappa) \cdot \cos(\theta)\]</div>
+</div></blockquote>
+<p>The MATLAB function used to calculate the <span class="math notranslate nohighlight">\(s\)</span> function is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/s_factor.m">s_factor.m</a></p>
+<p>Similarly, the <span class="math notranslate nohighlight">\(m^{'}\)</span> parameter can be weighted using the Schmid factor <span class="math notranslate nohighlight">\(m\)</span>
+on each slip system as a metric for the magnitude of slip transfer:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight" id="equation-schmidfactor-weighting-mprime">
+<span class="eqno">(28)<a class="headerlink" href="#equation-schmidfactor-weighting-mprime" title="Link to this equation"></a></span>\[m_{GSF}^{'} = \frac{\sum_{\alpha} \sum_{\beta} m_{\alpha\beta}^{'} \left(m^{\alpha} m^{\beta} \right)}{\sum_{\alpha} \sum_{\beta} \left(m^{\alpha} m^{\beta} \right)}\]</div>
+</div></blockquote>
+<p>In 2016, Tsuru et al. proposed a new criterion, based on the <span class="math notranslate nohighlight">\(N\)</span> factor,
+for the transferability of dislocations through a GB. It considers both the
+intergranular crystallographic orientation of slip systems and the applied
+stress condition <a class="footnote-reference brackets" href="#tsuru-2016" id="id102" role="doc-noteref"><span class="fn-bracket">[</span>59<span class="fn-bracket">]</span></a>.</p>
+</li>
+</ul>
+</section>
+<section id="relationships-between-slip-transmission-criteria">
+<h2>Relationships between slip transmission criteria<a class="headerlink" href="#relationships-between-slip-transmission-criteria" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p>Some authors proposed to study relationships between slip transmission criteria <a class="footnote-reference brackets" href="#guo-2014" id="id103" role="doc-noteref"><span class="fn-bracket">[</span>21<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#wang-2016" id="id104" role="doc-noteref"><span class="fn-bracket">[</span>62<span class="fn-bracket">]</span></a>.
+Thus, it is possible to find in the literature the <span class="math notranslate nohighlight">\(m'\)</span> parameter plotted as a function of the Schmid factor or the misorientation angle.
+Such plots, based on experimental values, can map slip transmissivity at grain boundaries for a given material.</p>
+</div></blockquote>
+</section>
+<section id="slip-transmission-parameters-implemented-in-the-stabix-toolbox">
+<h2>Slip transmission parameters implemented in the STABiX toolbox<a class="headerlink" href="#slip-transmission-parameters-implemented-in-the-stabix-toolbox" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 36.4%" />
+<col style="width: 36.4%" />
+<col style="width: 18.2%" />
+<col style="width: 9.1%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Slip transmission parameter</p></th>
+<th class="head"><p>Function</p></th>
+<th class="head"><p>MATLAB function</p></th>
+<th class="head"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Misorientation angle (FCC and BCC materials) (<span class="math notranslate nohighlight">\(\omega\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\omega = \cos^{-1}((tr(\Delta g)-1)/2)\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystallo/misorientation.m">misorientation.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#suttonballuffi-1995" id="id106" role="doc-noteref"><span class="fn-bracket">[</span>58<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>C-axis misorientation angle (HCP material) (<span class="math notranslate nohighlight">\(\omega\)</span>)</p></td>
+<td></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystallo/eul2Caxismisor.m">c-axis misorientation.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#suttonballuffi-1995" id="id107" role="doc-noteref"><span class="fn-bracket">[</span>58<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N\)</span> factor from Livingston and Chalmers</p></td>
+<td><p><span class="math notranslate nohighlight">\(N = \cos(\psi)\cdot\cos(\kappa) + \cos(\gamma)\cdot\cos(\delta)\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/N_factor.m">N_factor.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#livingstonchalmers-1957" id="id109" role="doc-noteref"><span class="fn-bracket">[</span>39<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(LRB\)</span> factor from Shen et al.</p></td>
+<td><p><span class="math notranslate nohighlight">\(LRB = \cos(\theta)\cdot\cos(\kappa)\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/LRB_parameter.m">LRB_parameter.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#shen-1986" id="id111" role="doc-noteref"><span class="fn-bracket">[</span>53<span class="fn-bracket">]</span></a> / <a class="footnote-reference brackets" href="#shen-1988" id="id112" role="doc-noteref"><span class="fn-bracket">[</span>54<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(m'\)</span> parameter from Luster and Morris</p></td>
+<td><p><span class="math notranslate nohighlight">\(m' = \cos(\psi)\cdot\cos(\kappa)\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/mprime.m">mprime.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#lustermorris-1995" id="id114" role="doc-noteref"><span class="fn-bracket">[</span>40<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>residual Burgers vector (<span class="math notranslate nohighlight">\(\vec b_\text{r}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\vec b_\text{r} = g_\text{in}\cdot\vec b_\text{in} - g_\text{out}\cdot\vec b_\text{out}\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/residual_Burgers_vector.m">residual_Burgers_vector.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#marcinkowski-1970" id="id116" role="doc-noteref"><span class="fn-bracket">[</span>42<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda\)</span> function from Werner and Prantl</p></td>
+<td><p><span class="math notranslate nohighlight">\(\lambda = \cos(\frac{90° \psi}{\psi_c})\cos(\frac{90° \kappa}{\kappa_c})\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/lambda.m">lambda.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#werner-1990" id="id118" role="doc-noteref"><span class="fn-bracket">[</span>65<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\chi\)</span> factor from Jiménez et al. (crack-path ranking, see <a class="reference internal" href="fatigue_crack.html"><span class="doc">Fatigue and Crack Path Ranking</span></a>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi = \cos(\hat{\alpha})\cdot\cos(\hat{\delta})\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/chi_factor.m">chi_factor.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#jimenez-2019" id="id119" role="doc-noteref"><span class="fn-bracket">[</span>64<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Resolved Shear Stress (<span class="math notranslate nohighlight">\(\tau^{i}\)</span>) / Schmid Factor</p></td>
+<td><p><span class="math notranslate nohighlight">\(\tau^{i} = \sigma : {S_0}^{i}\)</span> with <span class="math notranslate nohighlight">\({S_0}^{i} = d \otimes n\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystal_plasticity/resolved_shear_stress.m">resolved_shear_stress.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#reid-1973" id="id121" role="doc-noteref"><span class="fn-bracket">[</span>49<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Grain boundary Schmid factor</p></td>
+<td><p><span class="math notranslate nohighlight">\(m_\text{GB} = m_\text{in} + m_\text{out}\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystal_plasticity/resolved_shear_stress.m">resolved_shear_stress.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#abuzaid-2012" id="id123" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Generalized Schmid Factor (<span class="math notranslate nohighlight">\(GSF\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(GSF = d \cdot g \sigma g \cdot n\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystal_plasticity/generalized_schmid_factor.m">generalized_schmid_factor.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#reid-1973" id="id125" role="doc-noteref"><span class="fn-bracket">[</span>49<span class="fn-bracket">]</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="slip-and-twin-systems-implemented-in-the-stabix-toolbox">
+<h2>Slip and twin systems implemented in the STABiX toolbox<a class="headerlink" href="#slip-and-twin-systems-implemented-in-the-stabix-toolbox" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>List of slip and twin systems for FCC phase material used in <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/slip_systems.m">STABiX</a>
+and <a class="reference external" href="https://damask-multiphysics.org/documentation/reference/crystal_structures/face-centered-cubic.html">DAMASK - FCC</a>.</p></li>
+<li><p>List of slip and twin systems for BCC phase material used in <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/slip_systems.m">STABiX</a>
+and <a class="reference external" href="https://damask-multiphysics.org/documentation/reference/crystal_structures/body-centered-cubic.html">DAMASK - BCC</a>.</p></li>
+<li><p>List of slip and twin systems for HCP phase material used in <a class="reference external" href="https://github.com/stabix/stabix/blob/master/crystallo/slip_systems.m">STABiX</a>
+and <a class="reference external" href="https://damask-multiphysics.org/documentation/reference/crystal_structures/hexagonal.html">DAMASK - HCP</a>.</p></li>
+</ul>
+</section>
+<section id="effects-of-number-of-slip-systems-on-slip-transmission">
+<h2>Effects of number of slip systems on slip transmission<a class="headerlink" href="#effects-of-number-of-slip-systems-on-slip-transmission" title="Link to this heading"></a></h2>
+<p>The effect of the number of slip systems on transmission criteria can be plotted and analyzed to study plastic deformation in metals and alloys. Ogasawara et al. <a class="footnote-reference brackets" href="#ogasawara-2022" id="id128" role="doc-noteref"><span class="fn-bracket">[</span>45<span class="fn-bracket">]</span></a> discuss this approach. A related plot generated with the STABiX toolbox is shown in <a class="reference internal" href="#mprime-values-vs-misorientation"><span class="std std-numref">Figure 9</span></a>.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="abuzaid-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id63">1</a>,<a role="doc-backlink" href="#id81">2</a>,<a role="doc-backlink" href="#id82">3</a>,<a role="doc-backlink" href="#id123">4</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.jmps.2012.02.001">W.Z. Abuzaid et al., “Slip transfer and plastic strain accumulation across grain boundaries in Hastelloy X.”, J. of the Mech. and Phys. of Sol. (2012), 60(6) ,pp. 1201–1220.</a></p>
+</aside>
+<aside class="footnote brackets" id="ashmawi-2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id29">2</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1115/1.1421611">W.M. Ashmawi and M.A. Zikry, “Prediction of Grain-Boundary Interfacial Mechanisms in Polycrystalline Materials.”, Journal of Engineering Materials and Technology (2001), 124(1), pp. 88-96.</a></p>
+</aside>
+<aside class="footnote brackets" id="austchen-1954" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id64">1</a>,<a role="doc-backlink" href="#id67">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(54)90199-6">K.T. Aust and N.K. Chen, “Effect of orientation difference on the plastic deformation of aluminum bicrystals.”, Acta Metallurgica (1954), 2, pp. 632-638.</a></p>
+</aside>
+<aside class="footnote brackets" id="bachurin-2010" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id72">4</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2010.05.037">D.V. Bachurin et al., “Dislocation–grain boundary interaction in &lt;111&gt; textured thin metal films.”, Acta Materialia (2010), 58, pp. 5232–5241.</a></p>
+</aside>
+<aside class="footnote brackets" id="beyerlein-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id78">5</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/s11837-012-0431-0">I. Beyerlein et al., “Structure–Property–Functionality of Bimetal Interfaces.”, The Journal of The Minerals, Metals &amp; Materials Society (TMS) (2012), pp. 1192-1207.</a></p>
+</aside>
+<aside class="footnote brackets" id="bieler-2009" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id38">1</a>,<a role="doc-backlink" href="#id90">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2008.09.002">T.R. Bieler et al., “The role of heterogeneous deformation on damage nucleation at grain boundaries in single phase metals.”, Int. J. of Plast. (2009), 25(9), pp. 1655–1683.</a></p>
+</aside>
+<aside class="footnote brackets" id="bieler-2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id20">1</a>,<a role="doc-backlink" href="#id39">2</a>,<a role="doc-backlink" href="#id44">3</a>,<a role="doc-backlink" href="#id84">4</a>,<a role="doc-backlink" href="#id101">5</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.cossms.2014.05.003">T.R. Bieler et al., “Grain boundaries and interfaces in slip transfer.”, Current Opinion in Solid State and Materials Science, (2014), 18(4), pp. 212-226.</a></p>
+</aside>
+<aside class="footnote brackets" id="bollmann-1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id46">8</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/978-3-642-49173-3">W. Bollmann, “Crystal Defects and Crystalline Interfaces”, Springer-Verlag (1970)</a></p>
+</aside>
+<aside class="footnote brackets" id="britton-2009" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id37">9</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1557/jmr.2009.0088">T.B. Britton et al., “Nanoindentation study of slip transfer phenomenon at grain boundaries.”, J. Mater. Res., (2009), 24(3), pp. 607-615.</a></p>
+</aside>
+<aside class="footnote brackets" id="clarkchalmers-1954" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id65">1</a>,<a role="doc-backlink" href="#id68">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(54)90097-8">W.A.T. Clark and B. Chalmers, “Mechanical deformation of aluminium bicrystals.”, Acta Metallurgica (1954), 2(1), pp. 80-86.</a></p>
+</aside>
+<aside class="footnote brackets" id="clark-1989" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id49">11</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/0304-3991(89)90175-7">W.A.T. Clark et al., “The use of the transmission electron microscope in analyzing slip propagation across interfaces.”, Ultramicroscopy (1989), 30(1-2), pp. 76-89.</a></p>
+</aside>
+<aside class="footnote brackets" id="clark-1992" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id15">1</a>,<a role="doc-backlink" href="#id26">2</a>,<a role="doc-backlink" href="#id51">3</a>,<a role="doc-backlink" href="#id88">4</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0956-716X(92)90173-C">W.A.T. Clark et al., “On the criteria for slip transmission across interfaces in polycrystals.”, Scripta Metallurgica et Materialia (1992), 26(2), pp. 203–206.</a></p>
+</aside>
+<aside class="footnote brackets" id="davis-1966" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">13</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(66)90020-4">K.G. Davis et al., “Slip band continuity across grain boundaries in aluminum.”, Acta Metallurgica (1966), 14, pp. 1677-1684.</a></p>
+</aside>
+<aside class="footnote brackets" id="dewald1-2007" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id91">14</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1088/0965-0393/15/1/S16">M.P. Dewald et al., “Multiscale modelling of dislocation/grain-boundary interactions: I. Edge dislocations impinging on Σ11 (1 1 3) tilt boundary in Al.”, Modelling Simul. Mater. Sci. Eng. (2007), 15(1).</a></p>
+</aside>
+<aside class="footnote brackets" id="dewald2-2007" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id92">15</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1080/14786430701297590">M.P. Dewald et al., “Multiscale modelling of dislocation/grain boundary interactions. II. Screw dislocations impinging on tilt boundaries in Al.”, Phil. Mag. (2007), 87(30), pp. 1655–1683.</a></p>
+</aside>
+<aside class="footnote brackets" id="dewald3-2011" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id93">16</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1088/0965-0393/19/5/055002">M.P. Dewald et al., “Multiscale modeling of dislocation/grain-boundary interactions: III. 60° dislocations impinging on Σ3, Σ9 and Σ11 tilt boundaries in Al.”, Modelling Simul. Mater. Sci. Eng. (2011), 19(5).</a></p>
+</aside>
+<aside class="footnote brackets" id="faraoun-2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id75">17</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.scriptamat.2005.11.008">H. Faraoun et al., “Study of stability of twist grain boundaries in hcp zinc.”, Scripta Materialia (2006), 54, pp. 865–868.</a></p>
+</aside>
+<aside class="footnote brackets" id="gao-2011" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id96">18</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/s11433-011-4298-9">Y. Gao et al., “A hierarchical dislocation-grain boundary interaction model based on 3D discrete dislocation dynamics and molecular dynamics.” Science China Physics, Mechanics and Astronomy (2011), 54(4), pp. 625-632.</a></p>
+</aside>
+<aside class="footnote brackets" id="gemperle-2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id30">1</a>,<a role="doc-backlink" href="#id57">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.msea.2004.03.081">A. Gemperle et al., “Interaction of slip dislocations with grain boundaries in body-centered cubic bicrystals.”, Materials Science and Engineering A (2004), 378-389, pp. 46-50.</a></p>
+</aside>
+<aside class="footnote brackets" id="gemperlova-2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id31">1</a>,<a role="doc-backlink" href="#id58">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.jallcom.2003.10.086">J. Gemperlova et al., “Slip transfer across grain boundaries in Fe–Si bicrystals.”, Journal of Alloys and Compounds (2004), 378(1-2), pp. 97-101.</a></p>
+</aside>
+<aside class="footnote brackets" id="guo-2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>21<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id40">1</a>,<a role="doc-backlink" href="#id103">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2014.05.015">Y. Guo et al., “Slip band–grain boundary interactions in commercial-purity titanium.”, Acta Materialia (2014), 76, pp. 1-12.</a></p>
+</aside>
+<aside class="footnote brackets" id="guo-2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id42">22</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2015.05.041">Y. Guo et al., “Measurements of stress fields near a grain boundary: Exploring blocked arrays of dislocations in 3D.”, Acta Materialia (2015), 96, pp. 229-236.</a></p>
+</aside>
+<aside class="footnote brackets" id="hauserchalmers-1961" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">23</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(61)90183-3">J.J. Hauser and B. Chalmers, “The plastic deformation of bicrystals of f.c.c. metals.”, Acta Metallurgica (1961), 9(9), pp. 802-818.</a></p>
+</aside>
+<aside class="footnote brackets" id="hookhirth-1967-1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>24<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id98">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(67)90087-9">R.E. Hook and J.P. Hirth, “The deformation behavior of isoaxial bicrystals of Fe-3%Si.”, Acta Metallurgica (1967), 15(3), pp. 535-551.</a></p>
+</aside>
+<aside class="footnote brackets" id="hookhirth-1967-2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id10">1</a>,<a role="doc-backlink" href="#id99">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(67)90383-5">R.E. Hook and J.P. Hirth, “The deformation behavior of non-isoaxial bicrystals of Fe-3% Si.”, Acta Metallurgica (1967), 15(7), pp. 1099-1110.</a></p>
+</aside>
+<aside class="footnote brackets" id="hunter-2017" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">26</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/s10853-017-1844-5">A. Hunter et al., “A review of slip transfer: applications of mesoscale techniques.”, Journal of Materials Science (2017), pp. 1-20.</a></p>
+</aside>
+<aside class="footnote brackets" id="jacques-1990" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id60">27</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1051/jphyscol:1990183">A. Jacques et al., “New results on dislocation transmission by grain boundaries in elemental semiconductors.”, Le Journal de Physique Colloques (1990), 51(C1), pp. 531-536.</a></p>
+</aside>
+<aside class="footnote brackets" id="kacherrobertson-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id59">28</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2012.08.036">J. Kacher and I.M. Robertson, “Quasi-four-dimensional analysis of dislocation interactions with grain boundaries in 304 stainless steel.”, Acta Materialia (2012), 60(19), pp. 6657–6672.</a></p>
+</aside>
+<aside class="footnote brackets" id="kacherrobertson-2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id55">29</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1080/14786435.2013.868942">J. Kacher and I.M. Robertson, “In situ and tomographic analysis of dislocation/grain boundary interactions in α-titanium.”, Philosophical Magazine (2014), 94(8), pp. 814-829.</a></p>
+</aside>
+<aside class="footnote brackets" id="kehagias-1995" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>30<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id27">1</a>,<a role="doc-backlink" href="#id53">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1007/BF00191046">T. Kehagias et al., “Slip transfer across low-angle grain boundaries of deformed titanium.”, Interface Science (1995), 3(3), pp. 195-201.</a></p>
+</aside>
+<aside class="footnote brackets" id="kehagias-1996" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>31<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id28">1</a>,<a role="doc-backlink" href="#id54">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0956-716X(95)00351-U">T. Kehagias et al., “Pyramidal Slip in Electron Beam Heated Deformed Titanium.”, Scripta Metallurgica et Materialia (1996), 33(12), pp. 1883-1888.</a></p>
+</aside>
+<aside class="footnote brackets" id="lagow-2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>32<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id56">1</a>,<a role="doc-backlink" href="#id89">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/S0921-5093(00)01699-3">B.W. Lagow, “Observation of dislocation dynamics in the electron microscope.”, Materials Science and Engineering: A, 2001, 309–310, pp. 445-450.</a></p>
+</aside>
+<aside class="footnote brackets" id="lee-1989" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id23">1</a>,<a role="doc-backlink" href="#id85">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0036-9748(89)90534-6">T.C. Lee et al., “Prediction of slip transfer mechanisms across grain boundaries.”, Scripta Metallurgica, (1989), 23(5), pp. 799–803.</a></p>
+</aside>
+<aside class="footnote brackets" id="lee-1990-1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>34<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id13">1</a>,<a role="doc-backlink" href="#id24">2</a>,<a role="doc-backlink" href="#id86">3</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1080/01418619008244340">T.C. Lee et al., “TEM in situ deformation study of the interaction of lattice dislocations with grain boundaries in metals.”, Philosophical Magazine A (1990), 62(1), pp. 131-153.</a></p>
+</aside>
+<aside class="footnote brackets" id="lee-1990-2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id14">1</a>,<a role="doc-backlink" href="#id25">2</a>,<a role="doc-backlink" href="#id50">3</a>,<a role="doc-backlink" href="#id87">4</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1007/BF02646988">T.C. Lee et al., “An In Situ transmission electron microscope deformation study of the slip transfer mechanisms in metals”, Metallurgical Transactions A (1990), 21(9), pp. 2437-2447.</a></p>
+</aside>
+<aside class="footnote brackets" id="li-2009" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id71">1</a>,<a role="doc-backlink" href="#id95">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.commatsci.2009.05.021">Z. Li et al., “Strengthening mechanism in micro-polycrystals with penetrable grain boundaries by discrete dislocation dynamics simulation and Hall–Petch effect.”, Computational Materials Science (2009), 46(4), pp. 1124-1134.</a></p>
+</aside>
+<aside class="footnote brackets" id="limraj-1985-1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>37<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id47">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(85)90057-4">L.C. Lim and R. Raj, “Continuity of slip screw and mixed crystal dislocations across bicrystals of nickel at 573K.”, Acta Metallurgica (1985), 33, pp. 1577.</a></p>
+</aside>
+<aside class="footnote brackets" id="limraj-1985-2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id48">38</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(85)90182-8">L.C. Lim and R. Raj, “The role of residual dislocation arrays in slip induced cavitation, migration and dynamic recrystallization at grain boundaries.”, Acta Metallurgica (1985), 33(12), pp. 2205-2214.</a></p>
+</aside>
+<aside class="footnote brackets" id="livingstonchalmers-1957" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>39<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id97">2</a>,<a role="doc-backlink" href="#id109">3</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(57)90044-5">J.D. Livingston and B. Chalmers, “Multiple slip in bicrystal deformation.”, Acta Metallurgica (1957), 5(6), pp. 322-327.</a></p>
+</aside>
+<aside class="footnote brackets" id="lustermorris-1995" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>40<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id34">1</a>,<a role="doc-backlink" href="#id114">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1007/BF02670762">J. Luster and M.A. Morris, “Compatibility of deformation in two-phase Ti-Al alloys: Dependence on microstructure and orientation relationships.”, Metal. and Mat. Trans. A (1995), 26(7), pp. 1745-1756.</a></p>
+</aside>
+<aside class="footnote brackets" id="ma-2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id70">41</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2006.01.004">A. Ma et al., “On the consideration of interactions between dislocations and grain boundaries in crystal plasticity finite element modeling – Theory, experiments, and simulations.”, Acta Materialia (2006), 54(8), pp.2181-2194.</a></p>
+</aside>
+<aside class="footnote brackets" id="marcinkowski-1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>42<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id45">1</a>,<a role="doc-backlink" href="#id116">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1007/BF03037870">M.J. Marcinkowski and W.F. Tseng, “Dislocation behavior at tilt boundaries of infinite extent.”, Metal. Trans. (1970), 1(12), pp. 3397-3401.</a></p>
+</aside>
+<aside class="footnote brackets" id="misragibala-1999" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id61">43</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/s11661-999-0152-3">A. Misra and R. Gibala, “Slip Transfer and Dislocation Nucleation Processes in Multiphase Ordered Ni-Fe-Al Alloys”, Metallurgical and Materials Trans. A (1999), 30A, pp. 991-1001.</a></p>
+</aside>
+<aside class="footnote brackets" id="nervo-2016" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id43">44</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2015.12.032">L. Nervo et al., “A study of deformation twinning in a titanium alloy by X-ray diffraction contrast tomography”, Acta Materialia (2016), 105, pp. 417-428.</a></p>
+</aside>
+<aside class="footnote brackets" id="ogasawara-2022" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id128">45</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1080/14786435.2022.2068808">T. Ogasawara et al., “Effects of number of slip systems on slip transmission between neighbouring grains”, Phil. Mag. (2022),</a></p>
+</aside>
+<aside class="footnote brackets" id="patriarca-2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id62">46</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.msea.2013.08.050">L. Patriarca et al., “Slip transmission in bcc FeCr polycrystal.”, Materials Science&amp;Engineering (2013), A588, pp. 308–317.</a></p>
+</aside>
+<aside class="footnote brackets" id="pond-1986" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>47<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id17">1</a>,<a role="doc-backlink" href="#id21">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0036-9748(86)90051-7">R.C. Pond et al., “On the crystallography of slip transmission in hexagonal metals.”, Scripta Metallurgica (1986), 20, pp. 1291-1295.</a></p>
+</aside>
+<aside class="footnote brackets" id="priester-2013" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">48</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="http://www.springer.com/materials/surfaces+interfaces/book/978-94-007-4968-9">L. Priester, “Grain Boundaries: From Theory to Engineering.”, Springer Series in Materials Science (2013).</a></p>
+</aside>
+<aside class="footnote brackets" id="reid-1973" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>49<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id79">1</a>,<a role="doc-backlink" href="#id83">2</a>,<a role="doc-backlink" href="#id121">3</a>,<a role="doc-backlink" href="#id125">4</a>)</span>
+<p><a class="reference external" href="http://www.sciencedirect.com/science/book/9780080172378">C.N. Reid, “Deformation Geometry for Materials Scientists.”, Pergamon Press, Oxford, United Kingdom, 1973.</a></p>
+</aside>
+<aside class="footnote brackets" id="sangid-2011" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id73">50</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2010.09.032">M.D. Sangid et al., “Energy of slip transmission and nucleation at grain boundaries.”, Acta Materialia (2011), 59(1), pp. 283–296.</a></p>
+</aside>
+<aside class="footnote brackets" id="sangid-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id74">51</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.msea.2012.02.023">M.D. Sangid et al., “Energetics of residual dislocations associated with slip–twin and slip–GBs interactions.”, Materials Science and Engineering A (2012), 542, pp. 21–30.</a></p>
+</aside>
+<aside class="footnote brackets" id="seal-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id80">52</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.msea.2012.04.114">J.R. Seal et al., “Analysis of slip transfer and deformation behavior across the α/β interface in Ti–5Al–2.5Sn (wt.%) with an equiaxed microstructure.”, Mater. Sc. and Eng.: A (2012), 552, pp. 61-68.</a></p>
+</aside>
+<aside class="footnote brackets" id="shen-1986" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>53<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id11">1</a>,<a role="doc-backlink" href="#id18">2</a>,<a role="doc-backlink" href="#id111">3</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0036-9748(86)90467-9">Z. Shen et al., “Dislocation pile-up and grain boundary interactions in 304 stainless steel.”, Scripta Metallurgica (1986), 20(6), pp. 921–926.</a></p>
+</aside>
+<aside class="footnote brackets" id="shen-1988" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>54<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id12">1</a>,<a role="doc-backlink" href="#id19">2</a>,<a role="doc-backlink" href="#id112">3</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(88)90058-2">Z. Shen et al., “Dislocation and grain boundary interactions in metals.”, Acta Metallurgica (1988), 36(12), pp. 3231–3242.</a></p>
+</aside>
+<aside class="footnote brackets" id="shi-2011" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>55<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id32">1</a>,<a role="doc-backlink" href="#id94">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1557/jmr.2011.192">J. Shi and M.A. Zikry, “Modeling of grain boundary transmission, emission, absorption and overall crystalline behavior in Σ1, Σ3, and Σ17b bicrystals.”, J. Mater. Res., (2011), 26(14), pp. 1676-1687.</a></p>
+</aside>
+<aside class="footnote brackets" id="shirokoff-1993" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id52">56</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1557/PROC-319-263">J. Shirokoff et al., “The Slip Transfer Process Through Grain Boundaries in HCP Ti.”, MRS Online Proceedings Library (1993), 319, pp. 263-272.</a></p>
+</aside>
+<aside class="footnote brackets" id="spearotsangid-2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id22">57</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.cossms.2014.04.001">D.E. Spearot and M.D. Sangid, “Insights on slip transmission at grain boundaries from atomistic simulations.”, Current Opinion in Solid State and Materials Science (2014), in press.</a></p>
+</aside>
+<aside class="footnote brackets" id="suttonballuffi-1995" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>58<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id69">2</a>,<a role="doc-backlink" href="#id106">3</a>,<a role="doc-backlink" href="#id107">4</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1007/s100080050033">A.P. Sutton and R.W. Balluffi, “Interfaces in Crystalline Materials.”, OUP Oxford (1995).</a></p>
+</aside>
+<aside class="footnote brackets" id="tsuru-2016" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id102">59</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1063/1.4939819">T. Tsuru et al., “A predictive model for transferability of plastic deformation through grain boundaries.”, AIP ADVANCES, (2016), 6(015004).</a></p>
+</aside>
+<aside class="footnote brackets" id="ueda-2002" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">60</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/S1468-6996(02)00004-9">M. Ueda et al., “Effect of grain boundary on martensite transformation behaviour in Fe–32 at.%Ni bicrystals.”, Science and Technology of Advanced Materials (2002), 3(2), pp. 171.</a></p>
+</aside>
+<aside class="footnote brackets" id="wang-2014" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id41">61</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2014.07.048">Wang F. et al., “In situ observation of collective grain-scale mechanics in Mg and Mg–rare earth alloys.”, Acta Materialia, (2014), 80, pp. 77–93.</a></p>
+</aside>
+<aside class="footnote brackets" id="wang-2016" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id104">62</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.matchar.2016.04.001">Wang H. et al., “In situ analysis of the slip activity during tensile deformation of cast and extruded Mg-10Gd-3Y-0.Zr(wt.%) at 250°C”, Materials characterization, (2016), 116, pp. 8-17.</a></p>
+</aside>
+<aside class="footnote brackets" id="wangngan-2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id35">63</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1557/JMR.2004.0316">M.G. Wang and A.H.W. Ngan, “Indentation strain burst phenomenon induced by grain boundaries in niobium.”, Journal of Materials Research (2004), 19(08), pp. 2478-2486.</a></p>
+</aside>
+<aside class="footnote brackets" id="jimenez-2019" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>64<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id33">1</a>,<a role="doc-backlink" href="#id119">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.scriptamat.2018.11.014">J.A. Jiménez, W. Ludwig, C. Gonzalez and J.M. Molina-Aldareguia, “The role of slip transfer at grain boundaries in the propagation of microstructurally short fatigue cracks in Ni-based superalloys.”, Scripta Materialia (2019), 162, pp. 261-265.</a></p>
+</aside>
+<aside class="footnote brackets" id="werner-1990" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>65<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id76">1</a>,<a role="doc-backlink" href="#id77">2</a>,<a role="doc-backlink" href="#id118">3</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/0956-7151(90)90159-E">E. Werner and W. Prantl, “Slip transfer across grain and phase boundaries.”, Acta Metallurgica et Materialia (1990), 38(3), pp. 533-537.</a></p>
+</aside>
+<aside class="footnote brackets" id="wongan-2004" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>66<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id36">1</a>,<a role="doc-backlink" href="#id66">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1557/jmr.2004.19.1.189">P.C. Wo and A.H.W. Ngan, “Investigation of slip transmission behavior across grain boundaries in polycrystalline Ni3Al using nanoindentation.”, J. Mater. Res. (2004), 19(1), pp. 189-201.</a></p>
+</aside>
+<aside class="footnote brackets" id="zaefferer-2003" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">67</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/S1359-6454(03)00259-3">S. Zaefferer et al., “On the influence of the grain boundary misorientation on the plastic deformation of aluminum bicrystals.”, Acta Materialia (2003), 51(16), pp. 4719-4735.</a></p>
+</aside>
+</aside>
+<p class="rubric">Additional reading</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://doi.org/10.1016/0001-6160(68)90014-X">K.T. Aust et al., “Solute induced hardening near grain boundaries in zone refined metals.”, Acta Metallurgica (1968), 16(3), pp. 291-302.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/S0036-9748(88)80237-0">T.A. Bamford et al., “A thermodynamic model of slip propagation.”, Scripta Metallurgica (1988), 22(12), pp. 1911–1916.</a></p></li>
+<li><p><a class="reference external" href="http://arxiv.org/abs/1507.05748">E. Bayerschen et al., “On Slip Transmission Criteria in Experiments and Crystal Plasticity Models.”, arXiv:1507.05748 (2015), pp. 1-9.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1007/s10853-015-9553-4">E. Bayerschen et al., “Review on slip transmission criteria in experiments and crystal plasticity models.”, J. Mater. Sci. (2015), pp. 1-16.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2012.07.004">T.B. Britton and A.J. Wilkinson, “Stress fields and geometrically necessary dislocation density distributions near the head of a blocked slip band.”, Acta Materialia (2012), 60, pp. 5773–5782.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2013.11.033">B. Cui et al., “Influence of irradiation damage on slip transfer across grain boundaries.”, Acta Materialia (2014), 65, pp. 150-160.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1080/01418610210144421">M. DeKoning et al., “Modelling grain-boundary resistance in intergranular dislocation slip transmission.”, Phil. Mag. A (2002), 82(13), pp. 2511-2527.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.jnucmat.2003.08.008">M. DeKoning et al., “Modeling of dislocation–grain boundary interactions in FCC metals.”, Journal of Nuclear Materials (2003), 323, pp. 281–289.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1080/14786445108561060">J.D. Eshelby et al., “XLI. The equilibrium of linear arrays of dislocations.”, Philosophical Magazine Series 7 (1951), 42(327), pp. 351-365.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1557/opl.2011.463">F.W. Herbert et al., “Nanoindentation Induced Deformation Near Grain Boundaries of Corrosion Resistant Nickel Alloys.”, Mater. Res. Soc. Symp. Proc., (2011), 1297.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.cossms.2014.05.004">J. Kacher et al., “Dislocation interactions with grain boundaries.”, Current Opinion in Solid State and Materials Science, (2014), 18(4), pp. 227-243.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.cossms.2014.05.002">S.R. Kalidindi and S.J. Vachhani, “Mechanical characterization of grain boundaries using nanoindentation.”, Current Opinion in Solid State and Materials Science, (2014), 18(4), pp. 196–204.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2004.11.002">S. Kobayashi et al., “Grain boundary hardening and triple junction hardening in polycrystalline molybdenum.”, Acta Materialia (2005), 53, pp. 1051–1057.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1007/s11837-014-1062-4">S.K. Lawrence et al., “Grain Boundary Contributions to Hydrogen-Affected Plasticity in Ni-201.”, The Journal of The Minerals, Metals &amp; Materials Society (2014), 66(8), pp. 1383-1389.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1557/PROC-778-U4.10">K.A. Nibur and D.F. Bahr, “Indentation Techniques for the Study of Deformation Across Grain Boundaries.”, Mat. Res. Soc. Symp. Proc. (2003), 778, pp. 129-134.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.2320/matertrans.46.2026">T. Ohmura et al., “Nanoindentation-Induced Deformation Behavior in the Vicinity of Single Grain Boundary of Interstitial-Free Steel.”, Materials Transactions (2005), 46(9), pp. 2026-2029.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2009.03.008">S. Pathak et al., “Measurement of the local mechanical properties in polycrystalline samples using spherical nanoindentation and orientation imaging microscopy.”, Acta Materialia (2009), 57, pp. 3020–3028.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1007/s10853-011-5859-z">S. Pathak et al., “Studying grain boundary regions in polycrystalline materials using spherical nano-indentation and orientation imaging microscopy.”, J. Mater. Sci. (2012), 47, pp. 815–823.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1103/PhysRev.78.275">W.T. Read and W. Shockley, “Dislocation Models of Crystal Grain Boundaries.”, Physical Review, 1950, 78(3), pp. 275-289.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1557/jmr.2012.424">D. Shan et al., “Effect of the Σ5(310)/[001]Φ 5 53.1° grain boundary on the incipient yield of bicrystal copper: A quasicontinuum simulation and nanoindentation experiment.”, J. Mater. Res. (2013), 28(5), pp. 766-773.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2005.07.001">W.A. Soer et al., “Incipient plasticity during nanoindentation at grain boundaries in body-centered cubic metals.”, Acta Materialia (2005), 53, pp. 4665–4676.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.matlet.2005.03.075">W.A. Soer and J.Th.M. De Hosson, “Detection of grain-boundary resistance to slip transfer using nanoindentation.”, Materials Letters (2005), 59, pp. 3192–3195.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/S1359-6462(02)00284-1">Y.M. Soifer et al., “Nanohardness of copper in the vicinity of grain boundaries.”, Scripta Materialia (2002), 47(12), pp. 799-804.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1007/s10853-014-8150-2">S. Tsurekawa et al., “Local plastic deformation in the vicinity of grain boundaries in Fe–3 mass% Si alloy bicrystals and tricrystal.”, J. Mater. Sci., (2014), 49(14), pp. 4698–4704.</a></p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/j.jnucmat.2012.10.021">E.A. West and G.S. Was, “Strain incompatibilities and their role in intergranular cracking of irradiated 316L stainless steel.”, J. of Nucl. Mater. (2013), 441(1-3), pp. 623–632.</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bicrystal_definition.html" class="btn btn-neutral float-left" title="Bicrystal Definition" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fatigue_crack.html" class="btn btn-neutral float-right" title="Fatigue and Crack Path Ranking" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

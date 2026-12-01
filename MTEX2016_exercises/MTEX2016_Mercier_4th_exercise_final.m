@@ -14,12 +14,12 @@ load 'cpTi.mat';
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Grains and GBs calculations
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Grains
-[grains, ebsd.grainId] = calcGrains(ebsd('indexed'));
+% Grains (MTEX 7.x: calcGrains returns the updated ebsd with grainId)
+[grains, ebsd] = calcGrains(ebsd('indexed'));
 
 % GBs
-gB = grains.boundary('indexed','indexed');
-ids = gB.ebsdId;
+gB = grains.boundary('indexed');
+ids = grains.id2ind(gB.grainId);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Slip systems
@@ -39,10 +39,11 @@ dA = dA./norm(dA);
 nB = nB./norm(nB);
 dB = dB./norm(dB);
 
-nA_rot = rotate(nA, ebsd.orientations);
-dA_rot = rotate(dA, ebsd.orientations);
-nB_rot = rotate(nB, ebsd.orientations);
-dB_rot = rotate(dB, ebsd.orientations);
+% Rotate the slip directions with the mean orientation of each grain
+nA_rot = rotate(nA, grains.meanOrientation);
+dA_rot = rotate(dA, grains.meanOrientation);
+nB_rot = rotate(nB, grains.meanOrientation);
+dB_rot = rotate(dB, grains.meanOrientation);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% m' calculation
@@ -66,13 +67,13 @@ toc
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Plot
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-plot(grains,'translucent',.3);
+plot(grains,'FaceAlpha',.3);
 hold on;
 plot(gB,gB.misorientation.angle./degree,'linewidth',1.5);
 mtexColorbar
 hold off;
 
-plot(grains,'translucent',.3);
+plot(grains,'FaceAlpha',.3);
 hold on;
 plot(gB,mpVect,'linewidth',1.5);
 mtexColorbar;
@@ -83,7 +84,7 @@ hold off;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 ind = mpVect>0.7;
 
-plot(grains,'translucent',.3);
+plot(grains,'FaceAlpha',.3);
 hold on;
 plot(gB(ind),mpVect(ind),'linewidth',1.5);
 mtexColorbar;
@@ -92,8 +93,7 @@ hold off;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Plot Schmid factor for prismatic slip system
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-M = zeros(3);M(1,1) = 1;
-sigma001 = tensor(M,'name','stress');
+sigma001 = stressTensor.uniaxial(vector3d.X);
 sigmaCS = rotate(sigma001,inv(ebsd.orientations));
 
 [tauMax,mActive,nActive,tau,ind] = calcShearStress(sigmaCS,nA,dA,'symmetrise');

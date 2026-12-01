@@ -101,6 +101,8 @@ MTEX toolbox
 ****************
 
 Some options and functions in STABiX require the `MTEX Toolbox <http://mtex-toolbox.github.io/>`_.
+The MTEX calls were last reviewed against MTEX 7.2.0, which requires MATLAB
+R2022b or newer. Run ``startup_mtex`` before using STABiX MTEX functions.
 
 OpenGL
 *********

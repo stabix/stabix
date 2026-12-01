@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatigue and Crack Path Ranking &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Experimental data" href="experimental_data.html" />
+    <link rel="prev" title="Strain Transfer Across Grain Boundaries" href="slip_transmission.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Fatigue and Crack Path Ranking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#fatigue-life-and-microstructure">Fatigue life and microstructure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#crack-path-parameters-implemented-in-the-stabix-toolbox">Crack path parameters implemented in the STABiX toolbox</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#chi-factor-from-jimenez-et-al-2019"><span class="math notranslate nohighlight">\(\chi\)</span> factor from Jiménez et al. (2019)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#fatigue-indicator-parameters-fips">Fatigue indicator parameters (FIPs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#microstructure-features-correlated-with-fips">Microstructure features correlated with FIPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Fatigue and Crack Path Ranking</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/fatigue_crack.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fatigue-and-crack-path-ranking">
+<h1>Fatigue and Crack Path Ranking<a class="headerlink" href="#fatigue-and-crack-path-ranking" title="Link to this heading"></a></h1>
+<p>This section is dedicated to the use of grain-boundary and slip parameters to <strong>rank potential crack paths</strong>,
+in particular for microstructurally short fatigue cracks.
+It is distinct from <a class="reference internal" href="slip_transmission.html"><span class="doc">Strain Transfer Across Grain Boundaries</span></a>, which gathers the <em>traditional</em> parameters
+(<span class="math notranslate nohighlight">\(m'\)</span>, <span class="math notranslate nohighlight">\(LRB\)</span>, residual Burgers vector, …) describing <strong>plasticity transmission</strong> across grain boundaries.</p>
+<p>Parameters are not used here to predict whether a dislocation crosses a boundary,
+but to compare candidate boundaries or slip systems and to identify the most likely crack path.</p>
+<section id="fatigue-life-and-microstructure">
+<h2>Fatigue life and microstructure<a class="headerlink" href="#fatigue-life-and-microstructure" title="Link to this heading"></a></h2>
+<p>Fatigue life is usually divided into crack initiation (including growth through the first few grains) and crack propagation.
+Microstructurally small cracks are sensitive to the local microstructure (grain orientation, neighbours, grain boundaries),
+whereas long cracks are not <a class="footnote-reference brackets" href="#hansen-2024" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="crack-path-parameters-implemented-in-the-stabix-toolbox">
+<h2>Crack path parameters implemented in the STABiX toolbox<a class="headerlink" href="#crack-path-parameters-implemented-in-the-stabix-toolbox" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Function</p></th>
+<th class="head"><p>MATLAB function</p></th>
+<th class="head"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\chi\)</span> factor from Jiménez et al.</p></td>
+<td><p><span class="math notranslate nohighlight">\(\chi = \cos(\hat{\alpha})\cdot\cos(\hat{\delta})\)</span></p></td>
+<td><p><a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/chi_factor.m">chi_factor.m</a></p></td>
+<td><p><a class="footnote-reference brackets" href="#jimenez-2019" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="chi-factor-from-jimenez-et-al-2019">
+<h3><span class="math notranslate nohighlight">\(\chi\)</span> factor from Jiménez et al. (2019)<a class="headerlink" href="#chi-factor-from-jimenez-et-al-2019" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight" id="equation-chi-factor">
+<span class="eqno">(29)<a class="headerlink" href="#equation-chi-factor" title="Link to this equation"></a></span>\[\chi = \cos(\hat{\alpha}) \cdot \cos(\hat{\delta})\]</div>
+<p>The <span class="math notranslate nohighlight">\(\chi\)</span> factor follows the approach of Beyerlein et al. <a class="footnote-reference brackets" href="#beyerlein-2012" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> and was used to study
+the propagation of microstructurally short fatigue cracks across grain boundaries in Ni-based superalloys <a class="footnote-reference brackets" href="#jimenez-2019" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
+<span class="math notranslate nohighlight">\(\hat{\alpha}\)</span> is the twist angle, i.e. the angle between the traces of the incoming and outgoing slip planes
+on the grain boundary plane (<span class="math notranslate nohighlight">\(\vec t_i = \vec n_i \times \vec n_\text{GB}\)</span>), and <span class="math notranslate nohighlight">\(\hat{\delta}\)</span> is the minimum angle
+between the incoming slip direction and the slip directions of the outgoing plane.
+Both angles lie between <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(90°\)</span>, so <span class="math notranslate nohighlight">\(\chi\)</span> ranges from <span class="math notranslate nohighlight">\(0\)</span> (worst alignment) to <span class="math notranslate nohighlight">\(1\)</span> (perfect alignment).
+Among candidate outgoing slip systems, the one with the highest <span class="math notranslate nohighlight">\(\chi\)</span> is the most likely crack path.
+Cracks were found to propagate across boundaries for <span class="math notranslate nohighlight">\(\hat{\alpha} &lt; 45°\)</span> and <span class="math notranslate nohighlight">\(\hat{\delta} &lt; 45°\)</span>,
+with <span class="math notranslate nohighlight">\(\chi\)</span> close to <span class="math notranslate nohighlight">\(1\)</span>, independently of the Schmid factor.</p>
+<p>The MATLAB function is
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/slip_transfer/chi_factor.m">chi_factor.m</a>.
+A Python example for visualization is available as a notebook:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/python/chi_factor_example.ipynb">chi_factor_example.ipynb</a>
+(script version: <a class="reference external" href="https://github.com/stabix/stabix/tree/master/python/chi_factor_example.py">chi_factor_example.py</a>).</p>
+</section>
+</section>
+<section id="fatigue-indicator-parameters-fips">
+<h2>Fatigue indicator parameters (FIPs)<a class="headerlink" href="#fatigue-indicator-parameters-fips" title="Link to this heading"></a></h2>
+<p>Fatigue indicator parameters are computed from crystal plasticity finite element simulations (see <a class="reference internal" href="bicrystal_gui.html"><span class="doc">Bicrystal GUI</span></a> and <a class="reference internal" href="preCPFE_gui.html"><span class="doc">CPFE simulation preprocessing GUIs</span></a>)
+and serve as a proxy for crack initiation driving force.
+The Fatemi-Socie FIP is, for example:</p>
+<div class="math notranslate nohighlight">
+\[\text{FIP}_\text{FS} = \frac{\Delta\gamma_p^\text{max}}{2}\left(1 + \frac{\sigma_n^\text{max}}{\sigma_y}\right)\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Delta\gamma_p^\text{max}\)</span> is the maximum cyclic plastic shear strain range on a slip plane,
+<span class="math notranslate nohighlight">\(\sigma_n^\text{max}\)</span> the maximum stress normal to that plane and <span class="math notranslate nohighlight">\(\sigma_y\)</span> the yield strength <a class="footnote-reference brackets" href="#hansen-2024" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.
+Because FIPs follow extreme-value (Gumbel) statistics, statistical volume elements are used instead of representative volume elements.</p>
+</section>
+<section id="microstructure-features-correlated-with-fips">
+<h2>Microstructure features correlated with FIPs<a class="headerlink" href="#microstructure-features-correlated-with-fips" title="Link to this heading"></a></h2>
+<p>Hansen et al. <a class="footnote-reference brackets" href="#hansen-2024" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> used symbolic regression to build interpretable surrogate models of FIPs for IN625
+from features defined at three scales:</p>
+<ul class="simple">
+<li><p><strong>local</strong>: grain size, volume, strain;</p></li>
+<li><p><strong>neighbourhood</strong>: misorientation, shared boundary area, difference in maximum Schmid factor, and the <span class="math notranslate nohighlight">\(m'\)</span> slip transmission factor
+(computed with a Python port of STABiX <a class="footnote-reference brackets" href="#mercier-2015" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>);</p></li>
+<li><p><strong>global</strong>: maximum and average Schmid factor, Taylor factor, number of slip systems with Schmid factor above 0.4.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In that dataset the neighbourhood-scale features, including slip transmission, were the least correlated with the FIP,
+whereas Schmid-factor and local-strain features dominated. The authors state that this is not conclusive.
+Slip transmission parameters should therefore be seen as a complementary ranking tool, not a standalone FIP predictor.</p>
+</div>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="hansen-2024" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id6">2</a>,<a role="doc-backlink" href="#id7">3</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijfatigue.2023.108019">J. Hansen, S. Whelan, J. Hochhalter et al., “Interpretable machine learning for microstructure-dependent models of fatigue indicator parameters.”, Int. J. of Fatigue (2024), 178, 108019.</a></p>
+</aside>
+<aside class="footnote brackets" id="jimenez-2019" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.scriptamat.2018.11.014">J.A. Jiménez, W. Ludwig, C. Gonzalez and J.M. Molina-Aldareguia, “The role of slip transfer at grain boundaries in the propagation of microstructurally short fatigue cracks in Ni-based superalloys.”, Scripta Materialia (2019), 162, pp. 261-265.</a></p>
+</aside>
+<aside class="footnote brackets" id="beyerlein-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/s11837-012-0431-0">I. Beyerlein et al., “Structure–Property–Functionality of Bimetal Interfaces.”, The Journal of The Minerals, Metals &amp; Materials Society (TMS) (2012), pp. 1192-1207.</a></p>
+</aside>
+<aside class="footnote brackets" id="mercier-2015" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">4</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1088/1757-899X/82/1/012090">D. Mercier, C. Zambaldi and T.R. Bieler, “A Matlab toolbox to analyze slip transfer through grain boundaries.”, IOP Conf. Ser.: Mater. Sci. Eng. (2015), 82, 012090.</a></p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="slip_transmission.html" class="btn btn-neutral float-left" title="Strain Transfer Across Grain Boundaries" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="experimental_data.html" class="btn btn-neutral float-right" title="Experimental data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

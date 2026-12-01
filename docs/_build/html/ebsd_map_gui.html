@@ -1,0 +1,265 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBSD map GUI &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Bicrystal GUI" href="bicrystal_gui.html" />
+    <link rel="prev" title="Experimental data" href="experimental_data.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">EBSD map GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#loading-ebsd-data">Loading EBSD data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#smoothing-gb-segments">Smoothing GB segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#misorientation-angle">Misorientation angle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#m-parameter">m’ parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#residual-burgers-vector">Residual Burgers vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#crack-path-ranking-with-chi">Crack-path ranking with chi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#schmid-factor-and-slip-trace-analysis">Schmid factor and slip trace analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plot-options">Plot options</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">EBSD map GUI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ebsd_map_gui.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ebsd-map-gui">
+<h1>EBSD map GUI<a class="headerlink" href="#ebsd-map-gui" title="Link to this heading"></a></h1>
+<p>This GUI supports quantitative analysis of slip transmission across grain boundaries in an EBSD map.</p>
+<p>The MATLAB function used to run the EBSD map GUI is: <a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_ebsd_map/A_gui_plotmap.m">A_gui_plotmap.m</a>.</p>
+<p>This includes:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#loading-gbs"><span class="std std-ref">Loading EBSD data</span></a></p></li>
+<li><p><a class="reference internal" href="#smoothing-gbs"><span class="std std-ref">Smoothing GB segments</span></a></p></li>
+<li><p><a class="reference internal" href="#misorientation-angle"><span class="std std-ref">Misorientation angle</span></a></p></li>
+<li><p><a class="reference internal" href="#mp-parameter"><span class="std std-ref">m’ parameter</span></a></p></li>
+<li><p><a class="reference internal" href="#residual-burgers-vector"><span class="std std-ref">Residual Burgers vector</span></a></p></li>
+<li><p><a class="reference internal" href="#ebsd-chi-crack-ranking"><span class="std std-ref">Crack-path ranking with chi</span></a></p></li>
+<li><p><a class="reference internal" href="#schmid-factor-slip-traces"><span class="std std-ref">Schmid factor and slip trace analysis</span></a></p></li>
+</ul>
+<section id="loading-ebsd-data">
+<span id="loading-gbs"></span><h2>Loading EBSD data<a class="headerlink" href="#loading-ebsd-data" title="Link to this heading"></a></h2>
+<p>For more details about the format of the EBSD data, see also the page:
+<a class="reference external" href="https://stabix.readthedocs.io/en/latest/experimental_data.html">Experimental data</a>.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/EBSD_map_setting.png"><img alt="_images/EBSD_map_setting.png" height="440" src="_images/EBSD_map_setting.png" width="1025" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 15 </span><span class="caption-text"><em>Steps for loading data into the EBSD map GUI.</em></span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>When importing datasets with a large number of grains (e.g., more than
+300 grains), loading and plotting may take a few minutes.</p>
+</div>
+</section>
+<section id="smoothing-gb-segments">
+<span id="smoothing-gbs"></span><h2>Smoothing GB segments<a class="headerlink" href="#smoothing-gb-segments" title="Link to this heading"></a></h2>
+<p>The smoothing algorithm reduces the number of grain-boundary segments to
+speed up calculations and plotting.
+Move the slider to the right to reduce the number of segments.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="_images/EBSD_map_loading_smoothing.png"><img alt="_images/EBSD_map_loading_smoothing.png" height="236" src="_images/EBSD_map_loading_smoothing.png" width="634" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 16 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with an EBSD map of near alpha phase
+Ti alloy a) before smoothing and b) after smoothing.</em></span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The MATLAB function used to smooth GBs is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_ebsd_map/interface_map_GB_segments_opti.m">interface_map_GB_segments_opti.m</a></p>
+</section>
+<section id="misorientation-angle">
+<span id="id1"></span><h2>Misorientation angle<a class="headerlink" href="#misorientation-angle" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="_images/EBSD_map_misor.png"><img alt="_images/EBSD_map_misor.png" height="345" src="_images/EBSD_map_misor.png" width="440" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 17 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with an EBSD map of near alpha phase Ti alloy
+(GBs are color-coded according to the maximum misorientation angle).</em></span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="m-parameter">
+<span id="mp-parameter"></span><h2>m’ parameter<a class="headerlink" href="#m-parameter" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="_images/EBSD_map_max_mprime.png"><img alt="_images/EBSD_map_max_mprime.png" height="345" src="_images/EBSD_map_max_mprime.png" width="440" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 18 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with an EBSD map of near alpha phase Ti alloy
+(GBs are color-coded according to the maximum m’ value).</em></span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="_images/EBSD_map_mprime_GSF.png"><img alt="_images/EBSD_map_mprime_GSF.png" height="345" src="_images/EBSD_map_mprime_GSF.png" width="440" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 19 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with an EBSD map of near alpha phase Ti alloy
+(GBs are color-coded according to the maximum m’ value for slip systems with the highest generalized Schmid factor).</em></span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="residual-burgers-vector">
+<span id="id2"></span><h2>Residual Burgers vector<a class="headerlink" href="#residual-burgers-vector" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="_images/EBSD_map_minRBV.png"><img alt="_images/EBSD_map_minRBV.png" height="345" src="_images/EBSD_map_minRBV.png" width="440" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 20 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with an EBSD map of near alpha phase Ti alloy
+(GBs are color-coded according to the maximum residual Burgers vector magnitude).</em></span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="crack-path-ranking-with-chi">
+<span id="ebsd-chi-crack-ranking"></span><h2>Crack-path ranking with chi<a class="headerlink" href="#crack-path-ranking-with-chi" title="Link to this heading"></a></h2>
+<p>Select <strong>chi max (crack ranking; 90 deg GB)</strong> at the end of the
+<strong>GB parameter to plot</strong> menu. Each boundary is colored by the maximum
+<span class="math notranslate nohighlight">\(\chi\)</span> over all pairs of selected slip systems in its two grains,
+on a fixed scale from 0 to 1. <strong>Plot of Slip Traces</strong> displays the first
+maximizing pair when several pairs tie.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A 2D EBSD map does not determine the grain-boundary plane inclination.
+This option uses the map’s existing assumption that each boundary plane
+is perpendicular to the sample surface (90 degrees), with its normal
+derived from the boundary trace in the Euler-angle reference frame.
+Results are an approximation, not a reconstruction of the true 3D
+boundary geometry or a prediction of fracture.</p>
+</div>
+<p>Undefined intersections (a slip plane parallel to the boundary plane) and
+padded slip-system entries are excluded. If no valid pair remains for a
+boundary, the calculation raises <code class="docutils literal notranslate"><span class="pre">STABiX:UndefinedChi</span></code>.</p>
+<p>The maximum ranks geometric compatibility without specifying an observed
+incoming crack/slip system. See <a class="reference internal" href="fatigue_crack.html"><span class="doc">Fatigue and Crack Path Ranking</span></a> for the definition and
+limitations of this crack-path ranking parameter. Fatigue indicator parameters
+requiring cyclic plastic strain and stress are not computed from EBSD alone.</p>
+</section>
+<section id="schmid-factor-and-slip-trace-analysis">
+<span id="schmid-factor-slip-traces"></span><h2>Schmid factor and slip trace analysis<a class="headerlink" href="#schmid-factor-and-slip-trace-analysis" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="_images/EBSD_map_max_mprime_SF_slip_traces.png"><img alt="_images/EBSD_map_max_mprime_SF_slip_traces.png" height="345" src="_images/EBSD_map_max_mprime_SF_slip_traces.png" width="440" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 21 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with an EBSD map of a near-alpha Ti alloy (slip plane plotted inside the grain and
+slip trace plotted around the unit cells; both are selected according to the maximum Schmid factor for a given stress tensor).</em></span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="plot-options">
+<h2>Plot options<a class="headerlink" href="#plot-options" title="Link to this heading"></a></h2>
+<p>The MATLAB function used to plot the crystal lattice is <a class="reference external" href="https://github.com/stabix/stabix/tree/master/crystallo/vis_lattice.m">vis_lattice.m</a>.</p>
+<p>It is also possible to plot the structure of octahedral and tetrahedral interstitial defects.</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="_images/lattice_interstitialSite.png"><img alt="_images/lattice_interstitialSite.png" height="315" src="_images/lattice_interstitialSite.png" width="740" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 22 </span><span class="caption-text"><em>Octahedral (red) and tetrahedral (blue) interstitial symmetry polyhedra in face-centered cubic, body-centered cubic and hexagonal lattices.</em></span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="experimental_data.html" class="btn btn-neutral float-left" title="Experimental data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bicrystal_gui.html" class="btn btn-neutral float-right" title="Bicrystal GUI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

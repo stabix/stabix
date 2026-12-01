@@ -1,0 +1,119 @@
+STABiX - MTEX update notes
+==========================
+
+Scope
+-----
+Requested: update STABiX to the latest MTEX (MATLAB 7.2.0, MTEX Python 1.0.0),
+use the latest MTEX Python version for STABiX, and update the MTEX 2016
+exercise scripts. Issue stabix/stabix#52 was also to receive the four new MTEX
+links.
+
+
+1. GitHub issue #52 (not posted)
+--------------------------------
+The comment with the four links (SlipTransmission, BoundaryMisorientations,
+BoundaryTutorial, SlipTransmission_py) was drafted in the browser but NOT posted.
+Saving the comment fails: the corporate proxy blocks the POST for the GIT
+category. Post it manually from an unrestricted network, or ask IT to allow it.
+
+
+2. MATLAB / MTEX 7.2.0 changes
+------------------------------
+- mtexFunctions/mtex_convert2TSLdata.m (line 45): grains.grainSize -> grains.numPixel
+  (grainSize is no longer a grain property in MTEX 7.x).
+- software_requirements.txt and docs/getting_started.rst: note that the MTEX
+  functions were reviewed against MTEX 7.2.0, which needs MATLAB R2022b or newer.
+- The MATLAB functions were reviewed by reading the MTEX documentation. MATLAB
+  and MTEX are NOT installed here, so nothing was run in MATLAB.
+
+
+3. MTEX 2016 exercise scripts (MTEX2016_exercises/)
+---------------------------------------------------
+4th exercise (MTEX2016_Mercier_4th_exercise_final.m) was modernized to the MTEX 7.x API:
+- [grains, ebsd] = calcGrains(ebsd('indexed'))  (was: ebsd.grainId output).
+- grains.boundary('indexed') and grains.id2ind(gB.grainId)  (was: gB.ebsdId,
+  grains.boundary('indexed','indexed')).
+- rotate(...) uses grains.meanOrientation  (was: per-pixel ebsd.orientations).
+  BEHAVIOUR CHANGE: m' is now evaluated with grain mean orientations, not per
+  pixel. This matches the MTEX 7.2 SlipTransmission example, but results will
+  differ slightly from the 2016 figures.
+- plot(grains,'FaceAlpha',.3)  (was: 'translucent').
+- sigma001 = stressTensor.uniaxial(vector3d.X)  (was: tensor(M,'name','stress')).
+
+Not changed, because they could not be verified without MATLAB and the 7.x
+documentation was not accessible for them:
+- calcShearStress(...): the MTEX documentation page returned 404. Check it
+  exists in MTEX 7.2 and what its signature is.
+- Miller(...,'UVTW') / 'hkil' and the other Miller/crystal calls.
+- loadCIF, Euler(...,'Bunge'), vector3d(...) and rotate calls in scripts 1-3.
+- The 1st, 2nd and 3rd exercise scripts were NOT edited. They should be run
+  in MATLAB with MTEX 7.2.0 to find remaining errors.
+- cpTi.mat is in MTEX2016_exercises/ and is loaded by the 4th script.
+
+Suggested check: run each script in MATLAB R2022b+ with MTEX 7.2.0 and compare
+the figures with the 2016 results.
+
+
+4. MTEX Python 1.0.0 (new)
+--------------------------
+- python/mtex_slip_transmission.py: the MTEX Python slip-transmission workflow
+  on the titanium example data. Matches the m' statistics of the MTEX example
+  (min 0.0001, median 0.3718, max 0.9611; 85 grains, 2268 boundary segments).
+  Verified by running it headless with --output.
+- python/requirements-mtex.txt: mtex[all]>=1.0.0. Kept separate from
+  python/requirements.txt because MTEX Python needs Python >= 3.12, while the
+  rest of the Python tools support Python >= 3.10.
+- python/README.md: a section describing the script.
+- The example data is downloaded to %USERPROFILE%\.mtex\data on first run.
+
+
+MTEX 2016 exercises as Python notebooks (MTEX Python 1.0.0)
+-----------------------------------------------------------
+Assumption: the request "using commands of MTEX in python last version" means
+the exercises should be written with MTEX Python 1.0.0 commands. The MATLAB-kernel
+notebooks were removed because they were not useful. The original .m files are kept.
+
+Files (in MTEX2016_exercises/, Python 3 kernel):
+- MTEX2016_Mercier_1st_exercise_python.ipynb
+- MTEX2016_Mercier_2nd_exercise_python.ipynb
+- MTEX2016_Mercier_3rd_exercise_python.ipynb
+- MTEX2016_Mercier_4th_exercise_python.ipynb
+
+Setup: the notebook kernel must have mtex installed, or you get
+"ModuleNotFoundError: No module named 'mtex'". Select the Python interpreter
+in VS Code where this command was run, or install into the kernel's own
+environment:
+  pip install "mtex[all]>=1.0.0"    (Python 3.12+, see python/requirements-mtex.txt)
+The cells were executed in order with MTEX Python 1.0.0 (Agg backend for plots).
+
+Results from the Python run (compare with the MATLAB comments):
+- 1st: misorientation 13.90 deg (MATLAB comment 13.9). c-axis misorientation
+  4.65 deg (comment 4.7). m' prismatic A / basal B = 0.0213, checked against a
+  manual Cartesian calculation (comment 0.94/0.95, see caveats below).
+- 2nd: rbv = 5.537 (comment 5.53).
+- 3rd: LRB = 0.0906 and m' = 0.0842 (comment LRB 0.95, m' 0.94/0.9455).
+- 4th: uses mtexdata('titanium') (8100 indexed points, 85 grains, 2606 boundary
+  segments). m' min 0.0003, median 0.248, max 0.957; 355 segments with m' > 0.7;
+  max |Schmid factor| 0.498.
+
+Changes and caveats:
+- 4th: cpTi.mat is an MTEX (MATLAB) ebsd object that MTEX Python cannot read, so
+  the Python notebook uses the bundled titanium dataset. Numbers therefore differ
+  from the MATLAB results.
+- 4th: calcShearStress (MATLAB) is replaced by the explicit Schmid factor
+  (n . x)(d . x) for uniaxial stress along the sample X axis.
+- 1st, 3rd: the MATLAB comments for LRB and m' (0.94/0.95) could not be
+  reproduced with the active indices and Euler angles in the scripts. The
+  alternative indices in the commented-out block also give different values
+  (LRB 0.077, m' 0.021). The MATLAB comments may be from an earlier version of the
+  data. These need a check by the authors.
+- In the 1st exercise, the explicit slip systems slipSystem(d, n) are used. The
+  default slipSystem.prismaticA/basal helpers pick other directions and give a
+  different m'.
+
+
+Open items
+----------
+- Post the issue #52 comment (blocked by the proxy, see section 1).
+- Verify the MATLAB changes in MATLAB R2022b+ with MTEX 7.2.0.
+- Review calcShearStress and the remaining 2016 scripts (section 3).

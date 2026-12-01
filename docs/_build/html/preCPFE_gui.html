@@ -1,0 +1,675 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPFE simulation preprocessing GUIs &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Analysis of literature data" href="data_from_paper.html" />
+    <link rel="prev" title="Bicrystal GUI" href="bicrystal_gui.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">CPFE simulation preprocessing GUIs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#saving-and-loading-mesh-settings-yaml">Saving and loading mesh settings (YAML)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-load-crystallographic-properties-of-an-sx-or-bx-model">How to load crystallographic properties of an SX or BX model?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#single-crystal-sx-indentation">Single crystal (SX) indentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#convention-for-the-single-crystal-mesh">Convention for the single crystal mesh</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#bicrystal-bx-indentation">Bicrystal (BX) indentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#convention-for-the-bicrystal-mesh">Convention for the bicrystal mesh</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scratch-test-on-sx-and-bx">Scratch test on SX and BX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#indenter-geometry">Indenter geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#afm-topography">AFM topography</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#contact-definition">Contact definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mesh-definition">Mesh definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-setup">Python setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adjusting-the-configuration-settings">Adjusting the configuration settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installing-damask">Installing DAMASK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#writing-the-cpfe-input-files">Writing the CPFE input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#input-files">Input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ansys-geometry-export">ANSYS geometry export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ansys-mechanical-setup">ANSYS Mechanical setup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#using-the-cpfe-input-files">Using the CPFE input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-a-job-with-damask">Running a job with DAMASK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">CPFE simulation preprocessing GUIs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/preCPFE_gui.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cpfe-simulation-preprocessing-guis">
+<h1>CPFE simulation preprocessing GUIs<a class="headerlink" href="#cpfe-simulation-preprocessing-guis" title="Link to this heading"></a></h1>
+<p>The <em>preCPFE</em> GUIs can rapidly transfer the experimental data into
+crystal plasticity finite element (CPFE) simulation input files.
+The types of input files are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>scripts to generate the finite element models in <em>MSC.Mentat</em> (2008 to 2014) (<em>procedure</em> file format)
+or <em>Abaqus</em> (6.12 to 6.14) (Python script) based on the experimental data and test geometry;</p></li>
+<li><p>the crystallographic orientations from the experimental data sets;</p></li>
+<li><p>material parameter files for the subroutines that implement the constitutive model.</p></li>
+</ul>
+</div></blockquote>
+<p>A parametrized visualization of the bicrystal indentation model through the GUI
+allows tuning the geometry and finite element discretization and the size of the
+sample and the indenter.</p>
+<p>External Python is optional for opening these GUIs, previewing meshes, and
+saving or loading YAML mesh settings. If no runnable external interpreter is
+available (for example, in a MATLAB Online session without external Python),
+STABiX issues a warning and disables <strong>Write CPFE input files</strong>. Selecting a
+working interpreter with NumPy enables that button again. ANSYS script export
+also requires external Python 3 and reports an error if it is unavailable.
+The NumPy/SciPy checks are performed for the selected interpreter, not merely
+to initialize the GUI.</p>
+<p>Mesh previews use bundled MATLAB helpers, not an installed solver. Keep the
+<code class="docutils literal notranslate"><span class="pre">marc_mentat</span></code> and <code class="docutils literal notranslate"><span class="pre">abaqus</span></code> subfolders when copying <code class="docutils literal notranslate"><span class="pre">gui_preCPFE</span></code> to
+MATLAB Drive. The mesh-bias dispatcher adds the needed helper folder to the
+MATLAB path automatically. An incomplete copy raises
+<code class="docutils literal notranslate"><span class="pre">STABiX:MissingMeshBiasHelper</span></code> with the missing file’s location.</p>
+<p>Currently the following models can be written:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="#single-crystal-indentation"><span class="std std-ref">Single crystal (SX) indentation</span></a> (MSC.Mentat and Abaqus)</p></li>
+<li><p><a class="reference internal" href="#bicrystal-indentation"><span class="std std-ref">Bicrystal (BX) indentation</span></a> (MSC.Mentat and Abaqus)</p></li>
+<li><p><a class="reference internal" href="#scratch-test"><span class="std std-ref">Scratch test on SX and BX</span></a> (MSC.Mentat and Abaqus)</p></li>
+</ul>
+</div></blockquote>
+<p>The <a class="reference external" href="https://github.com/stabix/stabix/tree/master/third_party_code/python">Python package used to generate the SX and BX indentation models</a> is included in the repository.</p>
+<section id="saving-and-loading-mesh-settings-yaml">
+<h2>Saving and loading mesh settings (YAML)<a class="headerlink" href="#saving-and-loading-mesh-settings-yaml" title="Link to this heading"></a></h2>
+<p>Use <strong>Save mesh settings</strong> and <strong>Load mesh settings</strong> in the preCPFE menu.
+Saving reads the current edit boxes, rather than
+cached preview variables, and excludes generated coordinates and mesh arrays.
+New files use schema version 1 with separate sample, mesh and indenter groups.
+For example, an SX configuration for Abaqus is:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">schema_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SX</span>
+<span class="nt">solver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Abaqus</span>
+<span class="nt">sample</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">D_sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">  </span><span class="nt">h_sample</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">  </span><span class="nt">r_center_frac</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span>
+<span class="w">  </span><span class="nt">box_xfrac</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">  </span><span class="nt">box_zfrac</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="nt">mesh</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">sample_rep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
+<span class="w">  </span><span class="nt">box_elm_nx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">  </span><span class="nt">box_elm_nz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">  </span><span class="nt">radial_divi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">  </span><span class="nt">mesh_quality_lvl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">box_bias_x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">  </span><span class="nt">box_bias_z</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">  </span><span class="nt">box_bias_conv_x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="nt">indenter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">coneAngle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span>
+<span class="w">  </span><span class="nt">tipRadius</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">h_indent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">  </span><span class="nt">frictionCoeff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+</pre></div>
+</div>
+<p>BX files use <code class="docutils literal notranslate"><span class="pre">model:</span> <span class="pre">BX</span></code>, their corresponding sample dimensions and mesh
+subdivisions, and can include sample <code class="docutils literal notranslate"><span class="pre">inclination</span></code> and indenter
+<code class="docutils literal notranslate"><span class="pre">scratchLength</span></code> / <code class="docutils literal notranslate"><span class="pre">scratchDirection</span></code>. Optional indenter settings can be
+omitted from their mapping; absent optional settings retain their GUI values.
+Indenter type, AFM topography, orientations and solver selection are not saved.
+Select these separately before loading. Scratch settings require a scratch GUI.</p>
+<p>Legacy flat mesh files, including the shipped defaults, remain readable.
+Solver-suffixed legacy biases (<code class="docutils literal notranslate"><span class="pre">_abaqus</span></code> / <code class="docutils literal notranslate"><span class="pre">_mentat</span></code>) take precedence over
+unsuffixed values for the active solver. Unsuffixed legacy values retain their
+historical interpretation by that solver. New files record the solver explicitly
+and reject a model or solver mismatch.</p>
+<p>Missing fields, nonfinite or nonscalar numeric inputs and incompatible settings
+are rejected before controls are changed. Existing GUI geometry checks still
+apply on refresh. Cancelling either file dialog leaves the GUI unchanged.</p>
+<p>For scripts, <code class="docutils literal notranslate"><span class="pre">read_yaml_struct(filename)</span></code> reads a nested YAML mapping and
+<code class="docutils literal notranslate"><span class="pre">write_yaml_struct(filename,</span> <span class="pre">data)</span></code> writes a scalar MATLAB structure using the
+bundled YAMLMatlab backend. Missing files and write failures raise errors.
+Writes are staged in the destination folder before replacing an existing file.
+Empty mappings remain structures, including nested empty mappings.
+<code class="docutils literal notranslate"><span class="pre">preCPFE_mesh_settings(data,</span> <span class="pre">interface,</span> <span class="pre">solver)</span></code> converts either a legacy or
+versioned document to the current schema (<code class="docutils literal notranslate"><span class="pre">interface</span></code> is 1 for SX or 2 for BX).
+With an active preCPFE figure, <code class="docutils literal notranslate"><span class="pre">preCPFE_save_mesh([],</span> <span class="pre">filename)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">preCPFE_load_mesh(interface,</span> <span class="pre">filename)</span></code> skip the file dialogs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since 2022, DAMASK has no longer supported Abaqus. See
+<a class="reference external" href="https://damask-multiphysics.org/">https://damask-multiphysics.org/</a> for more information.</p>
+</div>
+</section>
+<section id="how-to-load-crystallographic-properties-of-an-sx-or-bx-model">
+<h2>How to load crystallographic properties of an SX or BX model?<a class="headerlink" href="#how-to-load-crystallographic-properties-of-an-sx-or-bx-model" title="Link to this heading"></a></h2>
+<p>It is possible to set SX or BX properties (material, phase, Euler angles, trace angle…):</p>
+<ul class="simple">
+<li><p>from the <a class="reference external" href="https://stabix.readthedocs.io/en/latest/bicrystal_gui.html">Bicrystal GUI</a>
+(by entering a GB number and pressing <strong>PLOT BICRYSTAL</strong>);</p></li>
+<li><p>from a YAML configuration file (from the menu, by clicking on ‘preCPFE-SX’ or
+‘preCPFE-BX’, and ‘Load Single Crystal config. file’ or ‘Load Bicrystal config. file’).</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/bicrystal2cpfem.png"><img alt="_images/bicrystal2cpfem.png" height="612" src="_images/bicrystal2cpfem.png" width="1370" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 26 </span><span class="caption-text"><em>Steps for configuring the preCPFE GUIs.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="single-crystal-sx-indentation">
+<span id="single-crystal-indentation"></span><h2>Single crystal (SX) indentation<a class="headerlink" href="#single-crystal-sx-indentation" title="Link to this heading"></a></h2>
+<p>Analysis of the orientation-dependent pile-up topographies that are formed during
+single crystal indentation provides insight into the operating deformation mechanisms.
+CPFE simulation of single crystal indentation has an important role in clarifying
+the influence of the single-slip behaviour of different slip systems on the resulting
+surface profiles.</p>
+<p>The function used to run the preCPFE GUI for SX indentation is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_preCPFE/A_preCPFE_windows_indentation_setting_SX.m">A_preCPFE_windows_indentation_setting_SX.m</a></p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/preCPFE_GUI_SX.png"><img alt="_images/preCPFE_GUI_SX.png" height="333" src="_images/preCPFE_GUI_SX.png" width="339" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 27 </span><span class="caption-text"><em>Screenshot of the preCPFE GUI for single-crystal indentation.</em></span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/abaqus_SX_model.png"><img alt="_images/abaqus_SX_model.png" height="269" src="_images/abaqus_SX_model.png" width="406" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 28 </span><span class="caption-text"><em>Screenshot of the single crystal indentation model in Abaqus.</em></span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="convention-for-the-single-crystal-mesh">
+<h3>Convention for the single crystal mesh<a class="headerlink" href="#convention-for-the-single-crystal-mesh" title="Link to this heading"></a></h3>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="_images/SX_indentation_mesh_example.png"><img alt="_images/SX_indentation_mesh_example.png" height="338" src="_images/SX_indentation_mesh_example.png" width="708" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 29 </span><span class="caption-text"><em>Convention used to define the single crystal mesh.</em></span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="bicrystal-bx-indentation">
+<span id="bicrystal-indentation"></span><h2>Bicrystal (BX) indentation<a class="headerlink" href="#bicrystal-bx-indentation" title="Link to this heading"></a></h2>
+<p>CPFE simulation of indentation close to grain boundaries can provide a good approximation
+of the local micromechanics in this experiment.
+While models that take into account the micromechanical effect of the boundary
+are the subject of ongoing research, most geometrical and kinematic factors are taken into account
+by employing a local phenomenological crystal plasticity formulation in the simulations.</p>
+<p>The function used to run the preCPFE GUI for BX indentation is:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_preCPFE/A_preCPFE_windows_indentation_setting_BX.m">A_preCPFE_windows_indentation_setting_BX.m</a></p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="_images/preCPFE_GUI_BX.png"><img alt="_images/preCPFE_GUI_BX.png" height="378" src="_images/preCPFE_GUI_BX.png" width="351" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 30 </span><span class="caption-text"><em>Screenshot of the preCPFE GUI for the bicrystal indentation.</em></span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="convention-for-the-bicrystal-mesh">
+<h3>Convention for the bicrystal mesh<a class="headerlink" href="#convention-for-the-bicrystal-mesh" title="Link to this heading"></a></h3>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="_images/BX_indentation_mesh_example.png"><img alt="_images/BX_indentation_mesh_example.png" height="250" src="_images/BX_indentation_mesh_example.png" width="365" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 31 </span><span class="caption-text"><em>Convention used to define the bicrystal mesh.</em></span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="scratch-test-on-sx-and-bx">
+<span id="scratch-test"></span><h2>Scratch test on SX and BX<a class="headerlink" href="#scratch-test-on-sx-and-bx" title="Link to this heading"></a></h2>
+<p>CPFE simulation of scratch tests in a single crystal or close to a grain boundary is implemented in this GUI.
+Scratch length and scratch direction have to be set by the user.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="_images/preCPFE_GUI_scratch.png"><img alt="_images/preCPFE_GUI_scratch.png" height="387" src="_images/preCPFE_GUI_scratch.png" width="359" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 32 </span><span class="caption-text"><em>Screenshot of the preCPFE GUI for the scratch test.</em></span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="indenter-geometry">
+<h2>Indenter geometry<a class="headerlink" href="#indenter-geometry" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>Currently the following geometries can be used for CPFE simulations:</dt><dd><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/preCPFE_3d_conospherical_indenter.m">cono-spherical indenter</a>;</p></li>
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/preCPFE_3d_polygon_indenter.m">Berkovich indenter</a>;</p></li>
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/preCPFE_3d_polygon_indenter.m">Vickers indenter</a>;</p></li>
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/preCPFE_3d_polygon_indenter.m">cube-corner indenter</a>;</p></li>
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/preCPFE_3d_flat_punch_indenter.m">flat punch</a>;</p></li>
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/preCPFE_3d_indenter_topo_AFM.m">free topography</a> (from an AFM measurement for instance).</p></li>
+</ul>
+</dd>
+</dl>
+<p>For the Berkovich, Vickers, cube corner indenters and the free topography,
+the faces and vertices are saved in a structure variable from a patch object.
+For the cono-spherical and the flat punch, geometries are already implemented
+in the Python package for <em>MSC.Mentat</em> and <em>Abaqus</em>.
+You can also call the MATLAB function <a class="reference external" href="https://www.mathworks.com/help/matlab/ref/surf2patch.html">surf2patch</a> to return
+the faces and vertices from a surface object.</p>
+<p>Then the function <a class="reference external" href="https://github.com/stabix/stabix/blob/master/util/patch2inp.m">patch2inp</a>
+is used to generate an <em>Abaqus .inp</em> file, which is used
+when the CPFE model is created in <em>MSC.Mentat</em> or <em>Abaqus</em>.</p>
+<p>The Berkovich, Vickers and cube-corner tips can be rounded by setting the
+pyramidal tip radius in the GUI, directly above the friction coefficient.
+The default radius is 0.005 microns (5 nm) in both the single-crystal and
+bicrystal GUIs. A radius of zero keeps the ideal sharp tip.
+The rounded geometry is generated as a triangulated surface mesh and uses the
+same export path as the sharp pyramidal indenters.</p>
+<p>You can rotate the Berkovich, Vickers and cube-corner indenters and the free
+topography directly in the GUIs before generating
+of the <em>Abaqus .inp</em> file.</p>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="_images/BX_Berko_rotate.gif"><img alt="_images/BX_Berko_rotate.gif" height="332" src="_images/BX_Berko_rotate.gif" width="308" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 33 </span><span class="caption-text"><em>Screenshots of the preCPFE GUI for the bicrystal indentation with Berkovich indenter.</em></span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="afm-topography">
+<h3>AFM topography<a class="headerlink" href="#afm-topography" title="Link to this heading"></a></h3>
+<p>The topography from an atomic force microscopy (AFM) measurement must be saved as a <code class="docutils literal notranslate"><span class="pre">.txt</span></code> file in <em>Gwyddion ASCII</em> format.</p>
+<p>The MATLAB function used to load and read a Gwyddion file is:
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/gwyddion/read_gwyddion_ascii.m">read_gwyddion_ascii.m</a></p>
+<p><a class="reference external" href="http://gwyddion.net/">Visit the Gwyddion website for more information.</a></p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="_images/preCPFE_GUI_BX_AFM_topo_indenter.png"><img alt="_images/preCPFE_GUI_BX_AFM_topo_indenter.png" height="387" src="_images/preCPFE_GUI_BX_AFM_topo_indenter.png" width="360" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 35 </span><span class="caption-text"><em>Screenshot of the preCPFE GUI for the bicrystal indentation with loaded AFM topography of the indenter.</em></span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="contact-definition">
+<h2>Contact definition<a class="headerlink" href="#contact-definition" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt><em>MSC.Mentat</em></dt><dd><ul>
+<li><p>The indenter is modeled by a rigid body and the sample by a deformable body.</p></li>
+<li><p>Contact is defined by a bilinear Coulomb friction model.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>Abaqus</em></dt><dd><ul>
+<li><p>The indenter is modeled by a rigid body and the sample by a deformable body.</p></li>
+<li><p>The external surface of the indenter is defined as the “master” region.</p></li>
+<li><p>The top surface of the (multilayer) sample is defined as the “slave” region.</p></li>
+<li><p>If the friction coefficient is nonzero, the classical isotropic Coulomb friction model is used to define contact between the indenter and the sample.</p></li>
+<li><p>If the friction coefficient is set to 0, contact is defined by frictionless tangential behavior and hard normal behavior.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>A friction coefficient of 0.3 is set by default for every CPFE simulation.
+You can modify this parameter by changing its value in the <em>preCPFE</em> GUIs.</p>
+</section>
+<section id="mesh-definition">
+<h2>Mesh definition<a class="headerlink" href="#mesh-definition" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt><em>MSC.Mentat</em></dt><dd><ul>
+<li><p>The mesh uses hexahedral eight-node elements (hex8) by default.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>Abaqus</em></dt><dd><ul>
+<li><p>The mesh uses linear hexahedral eight-node elements (C3D8) by default.</p></li>
+<li><p>To use quadratic elements (e.g., C3D20), change <code class="docutils literal notranslate"><span class="pre">linear_elements</span></code> from 1 to 0 in the Python code.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Consult the <a class="reference external" href="https://damask-multiphysics.org/documentation/usage.html#solver-features">DAMASK solver documentation</a>
+for current solver capabilities. The Abaqus instructions below target legacy DAMASK interfaces.
+For detailed information about each element’s characteristics, refer to the MSC.Marc and Abaqus user manuals.</p>
+</div>
+</section>
+<section id="python-setup">
+<h2>Python setup<a class="headerlink" href="#python-setup" title="Link to this heading"></a></h2>
+<p>Generating solver-specific CPFE preprocessing scripts requires an external
+Python interpreter with NumPy and SciPy versions compatible with the selected
+backend. Some legacy Mentat/DAMASK generators require Python 2.x; keep their
+solver-compatible environments separate from the modern standalone examples.
+The historical NumPy 1.10.4 and SciPy 0.16.0 versions are not requirements for
+the modern Python examples. See
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/software_requirements.txt">software_requirements.txt</a>
+for workflow-specific requirements.
+To let STABiX find the interpreter, put it on the system’s
+<a class="reference external" href="http://en.wikipedia.org/wiki/PATH_%28variable%29">PATH</a> or enter its exact
+location in the user configuration, as detailed below.</p>
+<p>The Abaqus single-crystal model-script generator also accepts Python 3 when
+material configuration generation is disabled. This does not update the legacy
+material generator or the Mentat backend, which still require Python 2. The
+generated model script must be run in a compatible Abaqus version.</p>
+</section>
+<section id="adjusting-the-configuration-settings">
+<h2>Adjusting the configuration settings<a class="headerlink" href="#adjusting-the-configuration-settings" title="Link to this heading"></a></h2>
+<p>To write out the necessary files for finite element simulations it is likely that
+the user wants to adjust settings such as the Python installation or the
+path where the files are written to.
+This can be done in the custom menu of the preCPFE GUIs: <code class="docutils literal notranslate"><span class="pre">Edit</span> <span class="pre">CPFEM</span> <span class="pre">config</span> <span class="pre">file</span></code>.
+A user-specific copy of the default configuration YAML file is created and
+opened in the MATLAB editor.
+To benefit from later changes in the default settings, all
+configuration parameters that are not specific to the user’s setup should be deleted
+from the user’s CPFE configuration file.</p>
+</section>
+<section id="installing-damask">
+<h2>Installing DAMASK<a class="headerlink" href="#installing-damask" title="Link to this heading"></a></h2>
+<p>Since 2022, DAMASK has no longer supported Abaqus. The Abaqus instructions
+below apply to older DAMASK versions used with compatible finite element software.</p>
+<p>For instructions on how to set up the DAMASK constitutive simulation code please visit
+<a class="reference external" href="https://damask-multiphysics.org/documentation/index.html">https://damask-multiphysics.org/documentation/index.html</a>.</p>
+</section>
+<section id="writing-the-cpfe-input-files">
+<h2>Writing the CPFE input files<a class="headerlink" href="#writing-the-cpfe-input-files" title="Link to this heading"></a></h2>
+<p>After everything is configured and the model geometry and discretization are optimized,
+all necessary files to run a CPFE simulation can be generated by pressing the green button.
+All information will be written to a newly created folder which also includes a timestamp
+for later reference.</p>
+</section>
+<section id="input-files">
+<h2>Input files<a class="headerlink" href="#input-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt><em>MSC.Mentat</em></dt><dd><ul>
+<li><p>a procedure file containing the FEM model (*.proc)</p></li>
+<li><p>a Python file containing parameters for FEM model (*.mat_FEM_model_parameters.py)</p></li>
+<li><p>a Python file containing material configuration (*.mat_DAMASK_materialconfig.py)</p></li>
+<li><p>a MAT-file (binary MATLAB format file) storing MATLAB workspace variables (*.mat)</p></li>
+<li><p>a material configuration file (material.config)</p></li>
+<li><p>an input file for a specific indenter geometry (*.inp) (optional)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>Abaqus</em></dt><dd><ul>
+<li><p>a Python file containing the FEM model (*.py)</p></li>
+<li><p>a Python file containing parameters for FEM model (*.mat_FEM_model_parameters.py)</p></li>
+<li><p>a Python file containing material configuration (*.mat_DAMASK_materialconfig.py)</p></li>
+<li><p>a MAT-file (binary MATLAB format file) storing MATLAB workspace variables (*.mat)</p></li>
+<li><p>a material configuration file (material.config)</p></li>
+<li><p>an input file for a specific indenter geometry (*.inp) (optional)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>ANSYS Mechanical</em></dt><dd><ul>
+<li><p>an exported SpaceClaim/Discovery geometry script (*.py) and its geometry-only output (*.scdocx);</p></li>
+<li><p>use the <a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/ansys/Mechanical/3D_SX_indentation_Mechanical_Materials-BCs-Mesh.py">Mechanical setup script</a>
+in Mechanical to configure materials, contacts, boundary conditions and mesh.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<section id="ansys-geometry-export">
+<h3>ANSYS geometry export<a class="headerlink" href="#ansys-geometry-export" title="Link to this heading"></a></h3>
+<p>In the SX or BX indentation GUI, select a Python 3 executable and choose
+<strong>Export ANSYS geometry script…</strong> from the preCPFE menu. Run the resulting
+Python script in a new, empty SpaceClaim/Discovery document with scripting API V251.
+It saves an <code class="docutils literal notranslate"><span class="pre">.scdocx</span></code> geometry file beside the script and refuses to
+overwrite an existing geometry file. The script does not reset the document.</p>
+<p>The export supports a cono-spherical indenter and SX or BX indentation.
+BX grain-boundary trace, inclination and signed distance are used; the
+boundary must intersect both the top and bottom of the specimen. Scratch
+tests, other indenter shapes and degenerate SX subdivisions are rejected.
+The repository also includes an SX micropillar-compression geometry example,
+but it is a separate Discovery script and is not generated by this GUI export.</p>
+<p>This is <strong>geometry only</strong>: the GUI mesh preview and mesh settings are not
+exported. Share topology between specimen bodies as appropriate, then
+configure the mesh, contacts, loads, crystal-plasticity materials and grain
+orientations manually in Mechanical. The generated geometry is not a
+ready-to-solve CPFE model.</p>
+</section>
+<section id="ansys-mechanical-setup">
+<h3>ANSYS Mechanical setup<a class="headerlink" href="#ansys-mechanical-setup" title="Link to this heading"></a></h3>
+<p>Open the generated geometry in Mechanical, then run the example
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/ansys/Mechanical/3D_SX_indentation_Mechanical_Materials-BCs-Mesh.py">Materials-BCs-Mesh script</a>
+from Mechanical’s scripting editor. It demonstrates a basic setup for SX
+cono-spherical indentation: assigning materials to the specimen and indenter,
+creating automatic connections with frictionless contact, adding a fixed
+support and a remote displacement (<code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">-1e-6</span> <span class="pre">m</span></code>), and applying an automatic
+<strong>MultiZone</strong> mesh using the <strong>Medial Axis</strong> decomposition method. It also adds
+total-deformation and equivalent-stress results.</p>
+<p>The script uses recorded body, geometry and object IDs, so check and update
+its selections if the imported geometry or Mechanical model tree differs.
+It is an example setup, not a general-purpose solver input generator. The
+ANSYS geometry examples in this repository cover only cono-spherical SX/BX
+indentation and SX micropillar compression; other indenter shapes and
+geometries are not supported by these examples. The micropillar geometry is
+available as a separate
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_preCPFE/ansys/3D_SX_micropillarCompression_Discovery_Geometry.py">Discovery script</a>.</p>
+</section>
+</section>
+<section id="using-the-cpfe-input-files">
+<h2>Using the CPFE input files<a class="headerlink" href="#using-the-cpfe-input-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt><em>MSC.Mentat ‘classic interface’</em></dt><dd><ul>
+<li><p>‘Files’ ==&gt; ‘Current Directory’ ==&gt; Select the folder containing input files</p></li>
+<li><p>‘Utils’ ==&gt; ‘Procedures’ ==&gt; Select procedure file containing the FEM model (*.proc)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>MSC.Mentat ‘new interface (&gt; 2012)’</em></dt><dd><ul>
+<li><p>‘Files’ ==&gt; ‘Current Directory’ ==&gt; Select the folder containing input files</p></li>
+<li><p>‘Tools’ ==&gt; ‘Procedures’ ==&gt; Select procedure file containing the FEM model (*.proc)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>Abaqus</em></dt><dd><ul>
+<li><p>‘File’ ==&gt; ‘Set Work Directory…’ ==&gt; Select the folder containing input files</p></li>
+<li><p>‘File’ ==&gt; ‘Run Script’ ==&gt; Select the Python file containing the FEM model (*.py)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="running-a-job-with-damask">
+<h2>Running a job with DAMASK<a class="headerlink" href="#running-a-job-with-damask" title="Link to this heading"></a></h2>
+<p>Find the full DAMASK documentation here: <a class="reference external" href="https://damask-multiphysics.org/documentation/index.html">https://damask-multiphysics.org/documentation/index.html</a>.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><em>MSC.Mentat</em></dt><dd><ul>
+<li><p>In the JOB RUN menu choose USER SUBROUTINE FILE and select the interface routine DAMASK_marc.f90.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><em>Abaqus</em></dt><dd><ul>
+<li><p>In the Job Manager &gt; Create… specify the User subroutine file (either DAMASK_abaqus_std.f or DAMASK_abaqus_exp.f).</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<dl class="simple">
+<dt>For Abaqus, you may have to modify the extension of the subroutine:</dt><dd><ul class="simple">
+<li><p>.f if the operating environment is Linux;</p></li>
+<li><p>.for if the operating environment is Windows.</p></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2004.01.016">Wang Y. et al., “Orientation dependence of nanoindentation pile-up patterns and of nanoindentation microtextures in copper single crystals”, Acta Materialia (2004).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.jmps.2005.07.003">Liu Y. et al., “Combined numerical simulation and nanoindentation for determining mechanical properties of single crystal copper at mesoscale”, Journal of the Mechanics and Physics of Solids (2005).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2005.12.014">Zaafarani N. et al., “Three-dimensional investigation of the texture and microstructure below a nanoindent in a Cu single crystal using 3D EBSD and crystal plasticity finite element simulations”, Acta Materialia (2006).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.msea.2006.11.068">Zambaldi C. et al., “Modeling and experiments on the indentation deformation and recrystallization of a single-crystal nickel-base superalloy”, Materials Science and Engineering A (2007).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2008.02.009">Liu Y. et al., “Orientation effects in nanoindentation of single crystal copper”, International Journal of Plasticity (2008).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2007.09.001">Zaafarani N. et al., “On the origin of deformation-induced rotation patterns below nanoindents”, Acta Materialia (2008).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.commatsci.2008.09.030">Casals O. and Forest S., “Finite element crystal plasticity analysis of spherical indentation in bulk single crystals and coatings”, Computational Materials Science (2009).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2009.07.020">Gerday A. F. et al., “Interests and limitations of nanoindentation for bulk multiphase material identification: Application to the β phase of Ti-5553”, Acta Materialia (2009).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1098/rspa.2009.0455">Britton T.B. et al., “The effect of crystal orientation on the indentation response of commercially pure titanium: experiments and simulations”, Proc. R. Soc. A (2010).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.crhy.2010.07.007">Chang H.-J. et al., “Multiscale modelling of indentation in FCC metals: From atomic to continuum”, C. R. Physique (2010).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1088/1742-6596/240/1/012140">Zambaldi C. and Raabe D., “Crystal plasticity modelling and experiments for deriving microstructure-property relationships in γ-TiAl based alloys”, Journal of Physics (2010).</a></p>
+<p><a class="reference external" href="https://doi.org/10.2370/9783832297176">Zambaldi C., “Micromechanical modeling of γ-TiAl based alloys”, PhD Thesis (2010).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2010.02.025">Zambaldi C. and Raabe D., “Plastic anisotropy of c-TiAl revealed by axisymmetric indentation”, Acta Materialia (2011).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1557/opl.2011.1510">Vu-Hoang S. et al., “Crystal Plasticity of Single Crystal and Film on Substrate Probed by Nano-lndentation: Simulations and Experiments”, Mater. Res. Soc. Symp. Proc. (2011).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2010.11.042">Eidel B., “Crystal plasticity finite-element analysis versus experimental results of pyramidal indentation into (001) fcc single crystal”, Acta Materialia (2011).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1557/jmr.2011.334">Zambaldi C. et al., “Orientation informed nanoindentation of a-titanium: Indentation pileup in hexagonal metals deforming by prismatic slip”, J. Mater. Res. (2012).</a></p>
+<p><a class="reference external" href="https://doi.org/10.4028/www.scientific.net/SSP.188.219">Zahedi A. et al., “Indentation in f.c.c. single crystals”, Solid State Phenomena (2012).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1002/srin.201300011">Liu M. et al., “Crystal Plasticity Study of the Effect of the Initial Orientation on the Indentation Surface Profile Patterns and Micro-Textures of Aluminum Single Crystal”, Advances in Materials and Processing Technologies (2013).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.msea.2014.11.090">Han F. et al., “Experiments and crystal plasticity finite element simulations of nanoindentation on Ti-6Al-4 V alloy”, Materials Science &amp; Engineering A (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1007/s11661-014-2696-0">Choudhury S.F. et al., “Single Crystal Plasticity Finite Element Analysis of Cu6Sn5 Intermetallic”, Metall. and Mat. Trans. A (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.commatsci.2013.10.004">González D. et al., “Numerical analysis of the indentation size effect using a strain gradient crystal plasticity model”, Computational Materials Science (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.commatsci.2014.01.064">Esqué-de los Ojos D. et al., “Sharp indentation crystal plasticity finite element simulations: Assessment of crystallographic anisotropy effects on the mechanical response of thin fcc single crystalline films”, Computational Materials Science (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2014.06.039">Kitahara H. et al., “Anisotropic deformation induced by spherical indentation of pure Mg single crystals”, Acta Materialia (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1007/s11340-014-9883-1">Kucharski S. et al., “Surface Pile-Up Patterns in Indentation Testing of Cu Single Crystals”, Experimental Mechanics (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.commatsci.2013.05.030">Liu M. et al., “A crystal plasticity study of the effect of friction on the evolution of texture and mechanical behaviour in the nano-indentation of an aluminium single crystal”, Computational Materials Science (2014).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1007/s10853-014-8080-z">Yao W.Z. et al., “Plastic material parameters and plastic anisotropy of tungsten single crystal: a spherical micro-indentation study”, J. Mater. Sci. (2014).</a></p>
+<p><a class="reference external" href="http://abapy.readthedocs.org/en/latest/index.html">Charleux L., “Abapy Documentation”.</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2015.01.046">Zambaldi C. et al., “Orientation dependent deformation by slip and twinning in magnesium during single crystal indentation”, Acta Materialia (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.scriptamat.2015.03.012">Sánchez-Martín R. et al., “High temperature deformation mechanisms in pure magnesium studied by nanoindentation”, Scripta Materialia (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.matlet.2015.08.093">Mao L. et al., “Explore the anisotropic indentation pile-up patterns of single-crystal coppers by crystal plasticity finite element modelling”, Materials Letters (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1557/jmr.2015.223">Mao L. et al., “Crystal plasticity FEM study of nanoindentation behaviors
+of Cu bicrystals and Cu–Al bicrystals”, J. Mater. Res., (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2015.10.002">Renner E. et al., “Sensitivity of the residual topography to single crystal plasticity parameters in Berkovich nanoindentation on FCC nickel”, International Journal of Plasticity, (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.crme.2015.03.003">Juran P. et al., “Investigation of indentation-, impact- and scratch-induced mechanically affected zones in a copper single crystal”, Comptes Rendus Mécanique, (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.12693/APhysPolA.128.693">Materna A. et al., “A Numerical Investigation of the Effect of Cubic Crystals Orientation on the Indentation Modulus”, Acta Physica Polonica A, (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.jeurceramsoc.2015.11.028">Csanádi T. et al., “Nanoindentation induced deformation anisotropy in β-Si3N4 ceramic crystals”, Journal of the European Ceramic Society, (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1038/srep15072">Liu M. et al., “A combined experimental-numerical approach for determining mechanical properties of aluminum subjects to nanoindentation”, Scientific Reports, (2015).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2016.08.007">Su Y. et al., “Quantifying deformation processes near grain boundaries in α titanium using nanoindentation and crystal plasticity modeling”, International Journal of Plasticity, (2016).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2016.06.053">Weaver J.S. et al., “On capturing the grain-scale elastic and plastic anisotropy of alpha-Ti with spherical nanoindentation and electron back-scattered diffraction”, Acta Materialia, (2016).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1007/s11661-016-3946-0">Han F. et al., “Indentation Pileup Behavior of Ti-6Al-4V Alloy: Experiments and Nonlocal Crystal Plasticity Finite Element Simulations”, Metallurgical and Materials Transactions A, (2017).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.euromechsol.2017.06.012">Chakraborty A. and Eisenlohr P., “Evaluation of an inverse methodology for estimating constitutive parameters in face-centered cubic materials from single crystal indentations”, European Journal of Mechanics - A/Solids, (2017).</a></p>
+<p>Zhao Z. et al., “Temperature dependent constitutive parameters from nanoindentation”, poster for Chems Forum 2019, MSU.</p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2019.08.007">Wang Q. et al., “Orientation-dependent irradiation hardening in pure Zr studied by nanoindentation, electron microscopies, and crystal plasticity finite element modeling”, International Journal of Plasticity, (2019).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1063/1.5097403">Das S. et al., “Orientation-dependent indentation response of helium-implanted tungsten”, Appl. Phys. Lett., (2019).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.matdes.2019.108423">Zhou Y. et al., “Experimental study and crystal plasticity finite element simulations of nano-indentation-induced lattice rotation and the underlying mechanism in TC6 single α-grain”, Materials and Design, (2019).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijrmhm.2020.105222">Terentyev D. et al., “High temperature nanoindentation of tungsten: Modelling and experimental validation”, International
+Journal of Refractory Metals and Hard Materials, (2020).</a></p>
+<p><a class="reference external" href="https://doi.org/10.1007/s00161-020-00901-4">Li Y. et al., “Crystal plasticity assessment of the effect of material parameters on contact depth during spherical indentation”, International
+S.I. : Computational Mechanics of Materials, (2020).</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bicrystal_gui.html" class="btn btn-neutral float-left" title="Bicrystal GUI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="data_from_paper.html" class="btn btn-neutral float-right" title="Analysis of literature data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slip Transmission MATLAB toolbox &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Motivation of this Work" href="motivation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Slip Transmission MATLAB toolbox</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="slip-transmission-matlab-toolbox">
+<h1>Slip Transmission MATLAB toolbox<a class="headerlink" href="#slip-transmission-matlab-toolbox" title="Link to this heading"></a></h1>
+<p>Current toolbox version: 3.0.</p>
+<figure class="align-right" id="id10">
+<a class="reference internal image-reference" href="_images/STABiX_ebsdmap.gif"><img alt="_images/STABiX_ebsdmap.gif" height="425" src="_images/STABiX_ebsdmap.gif" width="542" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 1 </span><span class="caption-text"><em>Slip transmission analysis for an EBSD map of near alpha phase Ti alloy.</em></span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The MATLAB toolbox STABiX provides a unique and simple way to analyse slip transmission in a bicrystal.
+Graphical User Interfaces (GUIs) are implemented in order to import EBSD results, and to represent and quantify grain boundary slip resistance.
+Key parameters, such as the number of phases, crystal structure (fcc, bcc, or hcp), and slip families for calculations, are set by the user.
+With this information, grain boundaries are plotted and color coded according to the <span class="math notranslate nohighlight">\(m'\)</span> factor <a class="footnote-reference brackets" href="#lustermorris-1995" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> that quantifies the geometrical
+compatibility of the slip-plane normals and Burgers vectors of incoming and outgoing slip systems.
+Other potential functions that could assess the potential to develop damage are implemented (e.g. residual Burgers vector
+<a class="footnote-reference brackets" href="#marcinkowski-1970" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#bollmann-1970" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, <span class="math notranslate nohighlight">\(N\)</span> factor <a class="footnote-reference brackets" href="#livingstonchalmers-1957" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>, resolved shear stress <a class="footnote-reference brackets" href="#bieler-2009" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>, misorientation…).</p>
+<p>Furthermore, the toolbox provides the possibility to plot and analyze the case of a bicrystal, and to model sphero-conical indentation performed
+in a single crystal or close to grain boundaries (i.e. quasi bicrystal deformation).
+All of the data linked to the bicrystal indentation (indenter properties, indentation settings, grain boundary inclination, etc.) are collected through the GUI.
+A Python script can then be exported to carry out a fully automatic 3D crystal plasticity finite element simulation of the indentation process
+using one of the constitutive models available in DAMASK <a class="footnote-reference brackets" href="#roters-2010" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#damask" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.
+The plasticity of single crystals is quantified by a combination of crystal lattice orientation mapping,
+instrumented sphero-conical indentation, and measurement of the resulting surface topography <a class="footnote-reference brackets" href="#zambaldi-2012" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#zambaldi-sx" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>.
+In this way the stress and strain fields close to the grain boundary can be rapidly assessed.
+Activation and transmission of slip are interpreted based on these simulations and the mechanical resistance of grain boundaries can be quantified.</p>
+</section>
+<section id="how-to-get-the-stabix-code">
+<h1>How to get the STABiX code?<a class="headerlink" href="#how-to-get-the-stabix-code" title="Link to this heading"></a></h1>
+<p>First, download the source code of the MATLAB toolbox.</p>
+<figure class="align-left">
+<a class="reference external image-reference" href="https://github.com/stabix/stabix"><img alt="_images/download.png" height="19" src="_images/download.png" width="21" />
+</a>
+</figure>
+<p><a class="reference external" href="https://github.com/stabix/stabix">Source code is hosted on GitHub.</a></p>
+<figure class="align-left">
+<a class="reference external image-reference" href="https://github.com/stabix/stabix/archive/master.zip"><img alt="_images/normal_folder.png" height="20" src="_images/normal_folder.png" width="20" />
+</a>
+</figure>
+<p><a class="reference external" href="https://github.com/stabix/stabix/archive/master.zip">Download source code as a .zip file</a>.</p>
+</section>
+<section id="how-to-cite-stabix-in-your-papers">
+<h1>How to cite STABiX in your papers?<a class="headerlink" href="#how-to-cite-stabix-in-your-papers" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://doi.org/10.5281/zenodo.14854">“STABiX v1.6”</a> = <a class="reference external" href="https://doi.org/10.5281/zenodo.14854">https://doi.org/10.5281/zenodo.14854</a></p>
+<p><a class="reference external" href="https://dx.doi.org/10.13140/RG.2.2.25845.83687/2">“STABiX v2.0”</a> = <a class="reference external" href="https://dx.doi.org/10.13140/RG.2.2.25845.83687/2">https://dx.doi.org/10.13140/RG.2.2.25845.83687/2</a></p>
+</section>
+<section id="reference-paper">
+<h1>Reference paper<a class="headerlink" href="#reference-paper" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://stabix.readthedocs.io/en/latest/">“STABiX documentation.”</a></p>
+<p><a class="reference external" href="https://doi.org/10.1088/1757-899X/82/1/012090">“A Matlab toolbox to analyze slip transfer through grain boundaries”</a>
+D. Mercier, C. Zambaldi, T. R. Bieler, 17th International Conference on Textures of Materials (ICOTOM17), at Dresden, Germany (2014).
+IOP Conference Series: Materials Science and Engineering Volume 82 conference 1.
+<a class="reference external" href="https://doi.org/10.1088/1757-899X/82/1/012090">https://doi.org/10.1088/1757-899X/82/1/012090</a></p>
+<p><a class="reference external" href="https://doi.org/10.13140/RG.2.1.3044.8486">“Spherical indentation and crystal plasticity modeling near grain boundaries in alpha-Ti.”</a>
+D. Mercier, C. Zambaldi, P. Eisenlohr, Y. Su, M. A. Crimp, T. R. Bieler,
+Poster presented at “Indentation 2014” Conference in Strasbourg (France) (December 2014).
+<a class="reference external" href="https://doi.org/10.13140/RG.2.1.3044.8486">https://doi.org/10.13140/RG.2.1.3044.8486</a></p>
+<p><a class="reference external" href="http://dx.doi.org/10.13140/RG.2.2.30343.91049">“Study of Bi-Crystal Grain Boundary Deformation in Commercially Pure Tantalum.”</a>
+B. Dunlap et al., CHEMS Forum (2015).</p>
+<p><a class="reference external" href="https://doi.org/10.13140/RG.2.2.27427.66084">“Grain Boundaries and Plasticity.”</a>
+D. Mercier, C. Zambaldi, P. Eisenlohr, M. A. Crimp, T. R. Bieler, R. Sánchez Martín.
+Invited talk at “MTEX Workshop 2016” Conference in Chemnitz (Germany) (February 2016).
+<a class="reference external" href="https://doi.org/10.13140/RG.2.2.27427.66084">https://doi.org/10.13140/RG.2.2.27427.66084</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2016.08.007">“Quantifying deformation processes near grain boundaries in α titanium using nanoindentation and crystal plasticity modeling.”</a>
+Y. Su, C. Zambaldi, D. Mercier, P. Eisenlohr, T.R. Bieler, M.A. Crimp, International Journal of Plasticity, (2016).
+<a class="reference external" href="https://doi.org/10.1016/j.ijplas.2016.08.007">https://doi.org/10.1016/j.ijplas.2016.08.007</a></p>
+<p><a class="reference external" href="https://doi.org/10.1016/j.euromechsol.2017.06.012">“Evaluation of an inverse methodology for estimating constitutive parameters in face-centered cubic materials from single crystal indentations.”</a>
+A. Chakraborty, P. Eisenlohr, European Journal of Mechanics - A/Solids, (2017).
+<a class="reference external" href="https://doi.org/10.1016/j.euromechsol.2017.06.012">https://doi.org/10.1016/j.euromechsol.2017.06.012</a></p>
+<p><a class="reference external" href="http://hdl.handle.net/10016/24981">“Micromechanics of magnesium and its alloys studied by nanoindentation.”</a>
+R. Sánchez Martín, PhD thesis, Universidad Carlos III de Madrid (2017).</p>
+<p><a class="reference external" href="https://search.proquest.com/openview/b91c4b357cd85972c6c9b5be34ba9688/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">“Investigation of single crystal and bi-crystal deformation in body-centered cubic tantalum using indentation.”</a>
+B. Dunlap, PhD thesis, Michigan State University (2018).</p>
+</section>
+<section id="contents">
+<h1>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="motivation.html#strategy">Strategy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#source-code">Source Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#readme">README</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#path-management">Path management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#the-guis">The GUIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#exporting-a-transparent-figure">Exporting a transparent figure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#the-yaml-configuration-files">The YAML configuration files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#mtex-toolbox">MTEX toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#opengl">OpenGL</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bicrystal_definition.html#crystallographic-properties-of-a-bicrystal">Crystallographic properties of a bicrystal</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#geometrical-criteria">Geometrical Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#stress-criteria">Stress Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#combination-of-criteria">Combination of Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#relationships-between-slip-transmission-criteria">Relationships between slip transmission criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#slip-transmission-parameters-implemented-in-the-stabix-toolbox">Slip transmission parameters implemented in the STABiX toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#slip-and-twin-systems-implemented-in-the-stabix-toolbox">Slip and twin systems implemented in the STABiX toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#effects-of-number-of-slip-systems-on-slip-transmission">Effects of number of slip systems on slip transmission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slip_transmission.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fatigue_crack.html#fatigue-life-and-microstructure">Fatigue life and microstructure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fatigue_crack.html#crack-path-parameters-implemented-in-the-stabix-toolbox">Crack path parameters implemented in the STABiX toolbox</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fatigue_crack.html#chi-factor-from-jimenez-et-al-2019"><span class="math notranslate nohighlight">\(\chi\)</span> factor from Jiménez et al. (2019)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fatigue_crack.html#fatigue-indicator-parameters-fips">Fatigue indicator parameters (FIPs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fatigue_crack.html#microstructure-features-correlated-with-fips">Microstructure features correlated with FIPs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fatigue_crack.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="experimental_data.html#ebsd-map-gui">EBSD map GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#tsl-oim-data-preparation">TSL-OIM data preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#reconstructed-boundaries-file-rb">Reconstructed Boundaries File (RB)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#grain-file-type-2-gf2">Grain File Type 2 (GF2)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#generating-an-approximate-rb-file-from-gf2-only">Generating an approximate RB file from GF2 only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#loading-other-types-of-ebsd-data-files">Loading other types of EBSD data files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#how-to-generate-an-ang-file-with-tsl-oim-software">How to generate an .ang file with TSL-OIM software?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#possible-errors-introduced-during-file-export-from-tsl-oim">Possible errors introduced during file export from TSL-OIM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experimental_data.html#issues-with-ebsd-map-plots">Issues with EBSD map plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="experimental_data.html#bicrystal-gui">Bicrystal GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experimental_data.html#convention-for-bicrystal-ebsd-indentation-experiments">Convention for bicrystal EBSD/indentation experiments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#loading-ebsd-data">Loading EBSD data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#smoothing-gb-segments">Smoothing GB segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#misorientation-angle">Misorientation angle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#m-parameter">m’ parameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#residual-burgers-vector">Residual Burgers vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#crack-path-ranking-with-chi">Crack-path ranking with chi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#schmid-factor-and-slip-trace-analysis">Schmid factor and slip trace analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebsd_map_gui.html#plot-options">Plot options</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bicrystal_gui.html#loading-bicrystal-data">Loading bicrystal data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bicrystal_gui.html#plotting-and-analyzing-a-bicrystal">Plotting and analyzing a bicrystal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bicrystal_gui.html#tetragonal-phases">Tetragonal phases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bicrystal_gui.html#distribution-of-all-slip-transmission-parameters">Distribution of all slip transmission parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#saving-and-loading-mesh-settings-yaml">Saving and loading mesh settings (YAML)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#how-to-load-crystallographic-properties-of-an-sx-or-bx-model">How to load crystallographic properties of an SX or BX model?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#single-crystal-sx-indentation">Single crystal (SX) indentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="preCPFE_gui.html#convention-for-the-single-crystal-mesh">Convention for the single crystal mesh</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#bicrystal-bx-indentation">Bicrystal (BX) indentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="preCPFE_gui.html#convention-for-the-bicrystal-mesh">Convention for the bicrystal mesh</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#scratch-test-on-sx-and-bx">Scratch test on SX and BX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#indenter-geometry">Indenter geometry</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="preCPFE_gui.html#afm-topography">AFM topography</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#contact-definition">Contact definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#mesh-definition">Mesh definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#python-setup">Python setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#adjusting-the-configuration-settings">Adjusting the configuration settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#installing-damask">Installing DAMASK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#writing-the-cpfe-input-files">Writing the CPFE input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#input-files">Input files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="preCPFE_gui.html#ansys-geometry-export">ANSYS geometry export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="preCPFE_gui.html#ansys-mechanical-setup">ANSYS Mechanical setup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#using-the-cpfe-input-files">Using the CPFE input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#running-a-job-with-damask">Running a job with DAMASK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preCPFE_gui.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="data_from_paper.html#residual-burgers-vector">Residual Burgers vector</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="data_from_paper.html#kacher-and-robertson-2012">Kacher and Robertson (2012)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_from_paper.html#patriarca-et-al-2013">Patriarca et al. (2013)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_from_paper.html#kacher-and-robertson-2014">Kacher and Robertson (2014)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="data_from_paper.html#cui-et-al-2014">Cui et al. (2014)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="data_from_paper.html#m-factor">m’ factor</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="data_from_paper.html#guo-et-al-2014">Guo et al. (2014)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="applications.html#tutorials">Tutorials</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="applications.html#importing-ebsd-experimental-data">Importing EBSD experimental data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="applications.html#statistical-slip-trace-analysis-at-grain-boundaries">Statistical slip-trace analysis at grain boundaries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="applications.html#related-research">Related research</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="applications.html#fatigue-indicator-parameters-and-interpretable-machine-learning">Fatigue indicator parameters and interpretable machine learning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="applications.html#nanoindentation-based-parameter-identification-for-bcc-metals">Nanoindentation-based parameter identification for BCC metals</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="gui_gbinc.html#how-to-use-the-toolbox">How to use the toolbox?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_gbinc.html#see-also">See also</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_gbinc.html#links">Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_gbinc.html#authors">Authors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_gbinc.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_gbinc.html#keywords">Keywords</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="references.html#related-projects">Related Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#institutions">Institutions</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading"></a></h1>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="lustermorris-1995" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/BF02670762">J. Luster and M.A. Morris, “Compatibility of deformation in two-phase Ti-Al alloys: Dependence on microstructure and orientation relationships.”, Metal. and Mat. Trans. A (1995), 26(7), pp. 1745-1756.</a></p>
+</aside>
+<aside class="footnote brackets" id="marcinkowski-1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/BF03037870">M.J. Marcinkowski and W.F. Tseng, “Dislocation behavior at tilt boundaries of infinite extent.”, Metal. Trans. (1970), 1(12), pp. 3397-3401.</a></p>
+</aside>
+<aside class="footnote brackets" id="bollmann-1970" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1007/978-3-642-49173-3">W. Bollmann, “Crystal Defects and Crystalline Interfaces”, Springer-Verlag (1970).</a></p>
+</aside>
+<aside class="footnote brackets" id="livingstonchalmers-1957" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/0001-6160(57)90044-5">J.D. Livingston and B. Chalmers, “Multiple slip in bicrystal deformation.”, Acta Metallurgica (1957), 5(6), pp. 322-327.</a></p>
+</aside>
+<aside class="footnote brackets" id="bieler-2009" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.ijplas.2008.09.002">T.R. Bieler et al., “The role of heterogeneous deformation on damage nucleation at grain boundaries in single phase metals.”, Int. J. of Plast. (2009), 25(9), pp. 1655–1683.</a></p>
+</aside>
+<aside class="footnote brackets" id="roters-2010" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">6</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1016/j.actamat.2009.10.058">F. Roters et al., “Overview of constitutive laws, kinematics, homogenization and multiscale methods in crystal plasticity finite-element modeling: Theory, experiments, applications.”, Acta Materialia (2010), 58(4), pp. 1152-1211.</a></p>
+</aside>
+<aside class="footnote brackets" id="damask" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">7</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://damask-multiphysics.org/">DAMASK — the Düsseldorf Advanced Material Simulation Kit.</a></p>
+</aside>
+<aside class="footnote brackets" id="zambaldi-2012" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">8</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://doi.org/10.1557/jmr.2011.334">C. Zambaldi et al., “Orientation informed nanoindentation of α-titanium: Indentation pileup in hexagonal metals deforming by prismatic slip”, J. Mater. Res. (2012), 27(01), pp. 356-367.</a></p>
+</aside>
+<aside class="footnote brackets" id="zambaldi-sx" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">9</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="http://zambaldi.de/sx-indent/">C. Zambaldi, “Anisotropic indentation pile-up in single crystals”.</a></p>
+</aside>
+</aside>
+</section>
+<section id="contact">
+<h1>Contact<a class="headerlink" href="#contact" title="Link to this heading"></a></h1>
+<dl class="field-list simple">
+<dt class="field-odd">Author<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="mailto:david9684&#37;&#52;&#48;gmail&#46;com">David Mercier</a> [1] and C. Zambaldi [1], based on previous work of T. R. Bieler [2] and C. Zambaldi [1].</p>
+</dd>
+</dl>
+<p>[1] <a class="reference external" href="http://www.mpie.de/">Max-Planck-Institut für Eisenforschung, 40237 Düsseldorf, Germany</a></p>
+<p>[2] <a class="reference external" href="http://www.msu.edu/">Chemical Engineering and Materials Science, Michigan State University, East Lansing 48824 MI, USA</a></p>
+<a class="reference internal image-reference" href="_images/logo_MPIE_MSU.png"><img alt="_images/logo_MPIE_MSU.png" height="88" src="_images/logo_MPIE_MSU.png" width="282" />
+</a>
+</section>
+<section id="contributors">
+<h1>Contributors<a class="headerlink" href="#contributors" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Raúl Sánchez Martín (<a class="reference external" href="https://materials.imdea.org/">IMDEA</a>, Madrid, Spain) contributed Python code to generate <em>Abaqus</em> indentation models.</p></li>
+<li><p>Adrien Berger (<a class="reference external" href="http://mecanique.univ-lille1.fr/Recherche/LML/">LML</a>, Lille, France) contributed slip transmission models.</p></li>
+</ul>
+</section>
+<section id="acknowledgements">
+<h1>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading"></a></h1>
+<p>This work was supported by the DFG/NSF <a class="reference external" href="http://www.nsf.gov/funding/pgm_summ.jsp?pims_id=12820">Materials World Network</a> grant references (DFG ZA 523/3-1 and NSF-DMR-1108211).</p>
+<p>The authors are grateful to Philip Eisenlohr, Martin Crimp and Yang Su of <a class="reference external" href="http://www.msu.edu/">Michigan State University</a>,
+and the <a class="reference external" href="http://www.mpie.de/">Max-Planck-Institut für Eisenforschung</a> for support.</p>
+</section>
+<section id="keywords">
+<h1>Keywords<a class="headerlink" href="#keywords" title="Link to this heading"></a></h1>
+<p>MATLAB toolbox ; Graphical User Interface (GUI) ; Grain Boundary (GB) ; Polycrystalline Metals ; Slip Transmission ; Bi-Crystal (BX) ;
+Electron backscatter diffraction (EBSD) ; Instrumented indentation ; Crystal Plasticity Finite Element Method (CPFEM) ; Python toolbox ; DAMASK.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="motivation.html" class="btn btn-neutral float-right" title="Motivation of this Work" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

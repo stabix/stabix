@@ -1,0 +1,416 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experimental data &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="EBSD map GUI" href="ebsd_map_gui.html" />
+    <link rel="prev" title="Fatigue and Crack Path Ranking" href="fatigue_crack.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Experimental data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ebsd-map-gui">EBSD map GUI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tsl-oim-data-preparation">TSL-OIM data preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reconstructed-boundaries-file-rb">Reconstructed Boundaries File (RB)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#converting-hkl-square-grid-scans-to-a-hexagonal-grid">Converting HKL square-grid scans to a hexagonal grid</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#grain-file-type-2-gf2">Grain File Type 2 (GF2)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-an-approximate-rb-file-from-gf2-only">Generating an approximate RB file from GF2 only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loading-other-types-of-ebsd-data-files">Loading other types of EBSD data files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-generate-an-ang-file-with-tsl-oim-software">How to generate an .ang file with TSL-OIM software?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#possible-errors-introduced-during-file-export-from-tsl-oim">Possible errors introduced during file export from TSL-OIM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#issues-with-ebsd-map-plots">Issues with EBSD map plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#bicrystal-gui">Bicrystal GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#convention-for-bicrystal-ebsd-indentation-experiments">Convention for bicrystal EBSD/indentation experiments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_gui.html">Bicrystal GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Experimental data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/experimental_data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="experimental-data">
+<h1>Experimental data<a class="headerlink" href="#experimental-data" title="Link to this heading"></a></h1>
+<p>To use the STABiX toolbox, some experimental data are required:</p>
+<ul class="simple">
+<li><p>average grain orientations (Euler angles (<span class="math notranslate nohighlight">\(\phi_{1}\)</span>, <span class="math notranslate nohighlight">\(\Phi\)</span>, <span class="math notranslate nohighlight">\(\phi_{2}\)</span>) in degrees) or
+intragranular misorientation (misorientation axis <span class="math notranslate nohighlight">\([uvw]\)</span> / angle <span class="math notranslate nohighlight">\(\omega\)</span>);</p></li>
+<li><p>grain-boundary positions (optional for the bicrystal analysis);</p></li>
+<li><p>grain positions (optional for the bicrystal analysis);</p></li>
+<li><p>geometry of grain boundaries (trace angle and grain boundary inclination) (optional).</p></li>
+</ul>
+<p>TEM experiments can provide intragranular misorientation and EBSD measurements
+can provide average grain orientations, grain-boundary and grain positions,
+and grain boundary trace angle.</p>
+<p>Grain-boundary inclination can be evaluated by serial polishing or focused ion beam (FIB) sectioning,
+either parallel or perpendicular to the surface of the sample.</p>
+<section id="ebsd-map-gui">
+<h2>EBSD map GUI<a class="headerlink" href="#ebsd-map-gui" title="Link to this heading"></a></h2>
+<p>To plot an EBSD map in the EBSD map GUI, two types of TSL-OIM files are required:</p>
+<ul class="simple">
+<li><p>Reconstructed Boundaries File;</p></li>
+<li><p>Grain File Type 2.</p></li>
+</ul>
+<section id="tsl-oim-data-preparation">
+<h3>TSL-OIM data preparation<a class="headerlink" href="#tsl-oim-data-preparation" title="Link to this heading"></a></h3>
+<p>Open your <code class="docutils literal notranslate"><span class="pre">.osc</span></code> or <code class="docutils literal notranslate"><span class="pre">.ctf</span></code> file in TSL-OIM Analysis.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Set the TSL coordinate system!</p>
+</div>
+<p>Change data properties for the detection of grain boundaries (All data –&gt; Properties).</p>
+<p>Clean up your dataset (Filename –&gt; Cleanup).</p>
+<p>References: the OIM Analysis 6.0 and 7.0 user manuals and the
+<a class="reference external" href="https://www.gatan.com/Products/SEM-Software/EDAX-OIM-Analysis-Software">EDAX OIM Analysis website</a>.</p>
+</section>
+<section id="reconstructed-boundaries-file-rb">
+<h3>Reconstructed Boundaries File (RB)<a class="headerlink" href="#reconstructed-boundaries-file-rb" title="Link to this heading"></a></h3>
+<p><strong>Export “Reconstructed Boundaries File” of the cleaned dataset</strong>
+(All data –&gt; Export –&gt; Reconstructed Boundaries), with the following options defined by default:</p>
+<ul class="simple">
+<li><p>Right-hand average orientation (<span class="math notranslate nohighlight">\(\phi_{1}\)</span>, <span class="math notranslate nohighlight">\(\Phi\)</span>, <span class="math notranslate nohighlight">\(\phi_{2}\)</span>) in degrees;</p></li>
+<li><p>Left-hand average orientation (<span class="math notranslate nohighlight">\(\phi_{1}\)</span>, <span class="math notranslate nohighlight">\(\Phi\)</span>, <span class="math notranslate nohighlight">\(\phi_{2}\)</span>) in degrees;</p></li>
+<li><p>Trace angle (in degrees);</p></li>
+<li><p>(<span class="math notranslate nohighlight">\(x,y\)</span>) coordinates of endpoints (in microns);</p></li>
+<li><p>IDs of right-hand and left-hand grains.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Reconstructed boundary methodology is only applied to data collected on a hexagonal grid.
+Nevertheless, it is possible to convert a square grid into a hexagonal grid in TSL-OIM software.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>It is not possible to export a “Reconstructed Boundaries File” containing open grain boundaries.</p>
+</div>
+<p>Example of “Reconstructed Boundary File”: <a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_ebsd_map/ebsd_dataExamples/MPIE_cpTi_reconstructed_boundaries_2013.txt">MPIE_cpTi_reconstructed_boundaries_2013.txt</a></p>
+<p>The MATLAB function used to read “Reconstructed Boundary File” is:
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/read_write_ebsd_files/read_oim_reconstructed_boundaries_file.m">read_oim_reconstructed_boundaries_file.m</a></p>
+<p>If some GB segments are missing or incorrect segments are exported, adjust the
+partition properties in TSL-OIM to export a more realistic Reconstructed Boundaries file:</p>
+<ul class="simple">
+<li><p>decrease/increase “Grain Tolerance Angle”;</p></li>
+<li><p>decrease/increase “Minimum Grain Size”;</p></li>
+<li><p>decrease/increase the maximum deviation between reconstructed boundary and corresponding boundary segments.</p></li>
+</ul>
+<section id="converting-hkl-square-grid-scans-to-a-hexagonal-grid">
+<h4>Converting HKL square-grid scans to a hexagonal grid<a class="headerlink" href="#converting-hkl-square-grid-scans-to-a-hexagonal-grid" title="Link to this heading"></a></h4>
+<p>For <a class="reference external" href="https://github.com/stabix/stabix/issues/57">issue #57</a>, the standalone
+MATLAB function <code class="docutils literal notranslate"><span class="pre">microstructure_generation/convert_ctf_square_to_hex.m</span></code>
+resamples an HKL <code class="docutils literal notranslate"><span class="pre">.ctf</span></code> scan and writes <code class="docutils literal notranslate"><span class="pre">&lt;input_name&gt;_hex.ang</span></code> beside it.
+After adding the STABiX paths, run:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">convert_ctf_square_to_hex</span>
+<span class="s">%</span><span class="w"> </span><span class="s">Or</span><span class="w"> </span><span class="s">specify</span><span class="w"> </span><span class="s">files</span><span class="w"> </span><span class="s">without</span><span class="w"> </span><span class="s">a</span><span class="w"> </span><span class="s">selection</span><span class="w"> </span><span class="s">dialog:</span>
+<span class="p">[</span><span class="n">scan</span><span class="p">,</span><span class="w"> </span><span class="n">ang_file</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">convert_ctf_square_to_hex</span><span class="p">(</span><span class="s">'sample.ctf'</span><span class="p">);</span>
+<span class="c">% Optional horizontal hex spacing, in the CTF coordinate units:</span>
+<span class="n">convert_ctf_square_to_hex</span><span class="p">(</span><span class="s">'sample.ctf'</span><span class="p">,</span><span class="w"> </span><span class="s">'sample_hex_fine.ang'</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>No Python, MTEX, external executable or additional MATLAB toolbox is needed.
+The input must be a complete regular rectangular scan with at least two
+rows and columns. Decimal commas and multiple phases are supported. Small
+coordinate rounding errors (up to 1 percent of the smaller input step) are
+accepted; missing, duplicate or irregular grid points are rejected.
+The input file and current folder are unchanged, and existing outputs are
+never overwritten.</p>
+<p>The default horizontal spacing is the CTF <code class="docutils literal notranslate"><span class="pre">XStep</span></code>. Successive output rows
+are separated by <code class="docutils literal notranslate"><span class="pre">sqrt(3)/2</span></code> times this spacing and alternate between
+unshifted and half-step-offset x positions. Only points inside the input
+coordinate extent are generated. Nearest-neighbour sampling copies each
+point’s phase and orientation together, including unindexed points; it never
+averages Euler angles across grain boundaries. <code class="docutils literal notranslate"><span class="pre">scan.source_index</span></code> gives
+the corresponding original CTF data-row indices.</p>
+<p>Phase names, lattice constants and Laue symmetries are transferred to the
+ANG header. Indexed phase IDs remain 1 through N, and 0 remains unindexed.
+Euler angles are converted from degrees to radians without reference-frame
+rotation. The output has ten standard ANG columns. CTF band contrast is used
+as IQ and MAD as Fit; these are proxies, not equivalent OIM measurements.
+CI is an availability flag (0 indexed, -1 unindexed), not a measured confidence
+index, and the unavailable SEM signal is set to 0. Other CTF columns are not
+exported. Do not apply OIM confidence-threshold cleanup as if CI were measured.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Resampling cannot recover missing measurements, improve spatial resolution
+or reconstruct measured boundaries. It can shift boundaries and remove
+small features. This file retains the HKL sample reference frame: check
+orientation/map alignment and phase settings on import rather than
+assuming EDAX reference-frame defaults. Detector calibration and reflector
+lists are unavailable. Validate the imported scan in your OIM/MTEX version,
+reconstruct grains there, and export GF2/RB files separately for STABiX.</p>
+</div>
+</section>
+</section>
+<section id="grain-file-type-2-gf2">
+<h3>Grain File Type 2 (GF2)<a class="headerlink" href="#grain-file-type-2-gf2" title="Link to this heading"></a></h3>
+<p><strong>Export “Grain File Type 2” of the cleaned dataset</strong> (All data –&gt; Export –&gt; Grain File), with the following options:</p>
+<ul class="simple">
+<li><p>Integer identifying grain;</p></li>
+<li><p>Average orientation (<span class="math notranslate nohighlight">\(\phi_{1}\)</span>, <span class="math notranslate nohighlight">\(\Phi\)</span>, <span class="math notranslate nohighlight">\(\phi_{2}\)</span>) in degrees;</p></li>
+<li><p>Average position (<span class="math notranslate nohighlight">\(x,y\)</span>) in microns;</p></li>
+<li><p>An integer identifying the phase;</p></li>
+<li><p>Edge or interior grain (optional);</p></li>
+<li><p>Diameter of the grain in microns (optional).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Export the “Grain File Type 2” in the same location as the corresponding “Reconstructed Boundary File”.</p>
+</div>
+<p>Example of “Grain File Type 2”:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_ebsd_map/ebsd_dataExamples/MPIE_cpTi_grain_file_type2_2013.txt">MPIE_cpTi_grain_file_type2_2013.txt</a></p>
+<p>The MATLAB function used to read “Grain File Type 2” is:
+<a class="reference external" href="https://github.com/stabix/stabix/blob/master/read_write_ebsd_files/read_oim_grain_file_type2.m">read_oim_grain_file_type2.m</a></p>
+</section>
+<section id="generating-an-approximate-rb-file-from-gf2-only">
+<h3>Generating an approximate RB file from GF2 only<a class="headerlink" href="#generating-an-approximate-rb-file-from-gf2-only" title="Link to this heading"></a></h3>
+<p>If only a Grain File Type 2 <code class="docutils literal notranslate"><span class="pre">.txt</span></code> file is available, run the following
+after adding the STABiX paths:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">generate_RB_from_GF2</span>
+<span class="s">%</span><span class="w"> </span><span class="s">Or</span><span class="w"> </span><span class="s">specify</span><span class="w"> </span><span class="s">the</span><span class="w"> </span><span class="s">input</span><span class="w"> </span><span class="s">without</span><span class="w"> </span><span class="s">a</span><span class="w"> </span><span class="s">file</span><span class="w"> </span><span class="s">selection</span><span class="w"> </span><span class="s">dialog:</span>
+<span class="p">[</span><span class="n">boundaries</span><span class="p">,</span><span class="w"> </span><span class="n">rb_file</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">generate_RB_from_GF2</span><span class="p">(</span><span class="s">'sample_GF2.txt'</span><span class="p">);</span>
+<span class="c">% Optionally supply an output file and the known scan rectangle:</span>
+<span class="n">generate_RB_from_GF2</span><span class="p">(</span><span class="s">'sample_GF2.txt'</span><span class="p">,</span><span class="w"> </span><span class="s">'sample_RB.txt'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="w"> </span><span class="mi">800</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">600</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p>The function in <code class="docutils literal notranslate"><span class="pre">microstructure_generation</span></code> uses grain centres as seeds for
+a 2-D Voronoi tessellation. It writes one straight segment per neighbouring
+grain pair, clipped to a finite rectangle; exterior rectangle edges are not
+exported as grain boundaries. Two-grain, collinear and cocircular seed sets
+are supported without a Statistics or Mapping Toolbox.</p>
+<p>The default output is <code class="docutils literal notranslate"><span class="pre">&lt;input_name&gt;_RB_voronoi.txt</span></code> beside the GF2 input.
+Existing files are not overwritten and the current folder is not changed.
+The original grain IDs (including zero or nonconsecutive IDs) are retained,
+and GF2 Euler angles are converted from degrees to radians in the RB file.
+Load this RB file together with the original GF2 file in the EBSD map GUI.</p>
+<p>Bounds are <code class="docutils literal notranslate"><span class="pre">[xmin</span> <span class="pre">xmax</span> <span class="pre">ymin</span> <span class="pre">ymax]</span></code> in the original GF2 coordinate system,
+in microns. Without explicit bounds, the rectangle spans the grain centres
+plus a margin of half the median positive grain diameter. If no valid
+diameters are available, the margin is 5 percent of the largest centre span.
+The function reports the chosen bounds.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>GF2 contains no measured boundary geometry or exact scan extent.
+Voronoi boundaries, neighbour relationships, lengths and trace angles
+are synthetic approximations, not recovered experimental measurements.
+Prefer measured RB data whenever available. This construction is
+unweighted: grain diameters affect only the default clipping margin,
+not individual Voronoi cell sizes. Duplicate centres or IDs are rejected.</p>
+</div>
+</section>
+<section id="loading-other-types-of-ebsd-data-files">
+<h3>Loading other types of EBSD data files<a class="headerlink" href="#loading-other-types-of-ebsd-data-files" title="Link to this heading"></a></h3>
+<p>Other types of EBSD data files (e.g., <code class="docutils literal notranslate"><span class="pre">.ang</span></code> and <code class="docutils literal notranslate"><span class="pre">.ctf</span></code> files) can be loaded
+using the MTEX toolbox’s <code class="docutils literal notranslate"><span class="pre">import_wizard</span></code>. Preferably, process the EBSD dataset
+(cropping, cleaning, filling, etc.) using EBSD software before loading it into STABiX.</p>
+<p>First, download and install the <a class="reference external" href="http://mtex-toolbox.github.io/">MTEX Toolbox</a>.</p>
+<p>Then import your EBSD data by pressing the dedicated button in the main GUI.
+Carefully set the grain-reconstruction parameters (minimum misorientation,
+minimum grain size, grain-boundary length, etc.).
+Loading and plotting can take some time for datasets with many grains (more
+than 100) or grain boundaries (more than 1000), for example because of a
+low-quality EBSD map or a poorly crystallized sample.
+Check the warnings in the MATLAB Command Window.
+Set the crystal symmetry by selecting the <code class="docutils literal notranslate"><span class="pre">.cif</span></code> file corresponding to your material,
+then set the coordinate system and reference frame.</p>
+<p>Alternatively, use the MTEX <code class="docutils literal notranslate"><span class="pre">import_wizard</span></code> to import your EBSD data (see
+comments in the <a class="reference external" href="https://github.com/stabix/stabix/blob/master/mtexFunctions/mtex_getEBSDdata.m">function</a>).
+Save the EBSD dataset in the MATLAB workspace as a variable named <code class="docutils literal notranslate"><span class="pre">ebsd</span></code>,
+then press <strong>Finish</strong>.</p>
+<p>The EBSD map is automatically plotted from the imported data.
+The coordinate system and the scan unit are set from the properties of the imported data.</p>
+<p>GF2 and RB files are automatically created after this raw EBSD data loading step and saved in the main MATLAB search path. The function for this step is: <a class="reference external" href="https://github.com/stabix/stabix/blob/master/mtexFunctions/mtex_convert2TSLdata.m">https://github.com/stabix/stabix/blob/master/mtexFunctions/mtex_convert2TSLdata.m</a></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For a single-phase material, the phase number is 0 or 1. For a two-phase material, the phase numbers are
+respectively 1 and 2. For non-indexed pixels, the phase is numbered as -1.</p>
+</div>
+</section>
+<section id="how-to-generate-an-ang-file-with-tsl-oim-software">
+<h3>How to generate an .ang file with TSL-OIM software?<a class="headerlink" href="#how-to-generate-an-ang-file-with-tsl-oim-software" title="Link to this heading"></a></h3>
+<p><strong>Export “Scan Data (.ang file)” of the cleaned dataset</strong> (Filename –&gt; Export –&gt; Scan Data) (optional).</p>
+<p>Example of an <a class="reference external" href="https://github.com/stabix/stabix/blob/master/gui_ebsd_map/ebsd_dataExamples/validation1_AngFile(forMTEX).ang">.ang file.</a></p>
+<p>The MATLAB functions used to generate version 6 and version 7 <code class="docutils literal notranslate"><span class="pre">.ang</span></code> files are, respectively:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/read_write_ebsd_files/write_oim_ang_file_v6.m">write_oim_ang_file_v6.m</a>;</p></li>
+<li><p><a class="reference external" href="https://github.com/stabix/stabix/blob/master/read_write_ebsd_files/write_oim_ang_file_v7.m">write_oim_ang_file_v7.m</a>.</p></li>
+</ul>
+</section>
+<section id="possible-errors-introduced-during-file-export-from-tsl-oim">
+<h3>Possible errors introduced during file export from TSL-OIM<a class="headerlink" href="#possible-errors-introduced-during-file-export-from-tsl-oim" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><dl class="simple">
+<dt>“Grain File Type 2” –&gt; Missing integer identifying grain</dt><dd><ul>
+<li><p>Solved when the file is imported via the GUI.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>“Reconstructed Boundary File” –&gt; Inversion of left and right grains for a given grain boundary</dt><dd><ul>
+<li><p>The cross product of the GB vector and the vector to the grain center is checked (if the cross product &lt; 0: no inversion; if the cross product &gt; 0: inversion).</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>“Reconstructed Boundary File” –&gt; Incorrect <span class="math notranslate nohighlight">\(x\)</span>-axis and <span class="math notranslate nohighlight">\(y\)</span>-axis directions</dt><dd><ul>
+<li><p><span class="math notranslate nohighlight">\(y\)</span> coordinates are multiplied by -1 when the file is imported via the GUI.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All of these issues are handled and corrected automatically when loading data via the EBSD map GUI.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Create GF2 and RB files with grain indexing starting from 0. Be careful with cropped datasets.</p>
+</div>
+</section>
+<section id="issues-with-ebsd-map-plots">
+<h3>Issues with EBSD map plots<a class="headerlink" href="#issues-with-ebsd-map-plots" title="Link to this heading"></a></h3>
+<p>Sometimes, grain-boundary coordinates appear too large relative to the grain size, for example because of Voronoi tessellation. This can produce the following plot:</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/error_axis_limits.png"><img alt="_images/error_axis_limits.png" height="225" src="_images/error_axis_limits.png" width="241" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 13 </span><span class="caption-text"><em>Screenshot of the EBSD map GUI with a problem of axis limits.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this case, use the <a class="reference external" href="http://de.mathworks.com/help/matlab/creating_plots/enlarging-the-view.html">MATLAB zoom function</a>
+to zoom in and out at the center of the EBSD map to visualize the grains. You can also set the axis limits directly (e.g., <code class="docutils literal notranslate"><span class="pre">xlim([0</span> <span class="pre">1500]);</span> <span class="pre">ylim([-1000</span> <span class="pre">0]);</span></code>) in the MATLAB Command Window.</p>
+</section>
+</section>
+<section id="bicrystal-gui">
+<h2>Bicrystal GUI<a class="headerlink" href="#bicrystal-gui" title="Link to this heading"></a></h2>
+<p><strong>The YAML configuration file provides a simple way to define a bicrystal.</strong></p>
+<p>An example of a bicrystal configuration file is given here:
+<a class="reference external" href="https://github.com/stabix/stabix/tree/master/yaml_config_files/config_gui_BX_defaults.yaml">config_gui_BX_defaults.yaml</a></p>
+<p>Copy this example file and modify it with your data. Put a space after each comma in a list (e.g., <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z]</span></code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Don’t change field names and don’t round Euler angles. Euler angles are given in degrees.</p>
+</div>
+<p>Load your YAML bicrystal configuration file via the menu in the bicrystal GUI.
+If MATLAB cannot find your file, run the <code class="docutils literal notranslate"><span class="pre">path_management</span></code> function again.</p>
+<p><a class="reference external" href="http://www.yaml.org/">Visit the YAML website for more information.</a></p>
+<p><a class="reference external" href="https://code.google.com/archive/p/yamlmatlab/">Visit the archived YAML code for MATLAB.</a></p>
+</section>
+<section id="convention-for-bicrystal-ebsd-indentation-experiments">
+<h2>Convention for bicrystal EBSD/indentation experiments<a class="headerlink" href="#convention-for-bicrystal-ebsd-indentation-experiments" title="Link to this heading"></a></h2>
+<figure class="align-center" id="gb-convention">
+<a class="reference internal image-reference" href="_images/Bicrystal_conventions.png"><img alt="_images/Bicrystal_conventions.png" height="488" src="_images/Bicrystal_conventions.png" width="750" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 14 </span><span class="caption-text"><em>Geometrical convention of a bicrystal.</em></span><a class="headerlink" href="#gb-convention" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fatigue_crack.html" class="btn btn-neutral float-left" title="Fatigue and Crack Path Ranking" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ebsd_map_gui.html" class="btn btn-neutral float-right" title="EBSD map GUI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

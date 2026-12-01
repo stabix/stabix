@@ -312,6 +312,27 @@ and ordering differences, but do not identify the paper's actual slip choices.
 
 Reference: Luster and Morris (1995), DOI: 10.1007/BF02670762.
 
+## MTEX Python Slip Transmission (optional)
+
+[mtex_slip_transmission.py](mtex_slip_transmission.py) runs the MTEX Python
+slip-transmission workflow (MTEX 1.0.0) on the `titanium` example data. It needs
+Python 3.12 or later, so it is kept out of the standalone requirements:
+
+```shell
+python -m pip install -r python/requirements-mtex.txt
+python python/mtex_slip_transmission.py --output mtex_slip_transmission.png --no-show
+```
+
+The script reproduces the m' statistics of the MTEX SlipTransmission_py example.
+
+The four translated MTEX 2016 exercises are available as Python notebooks in
+`MTEX2016_exercises/` and use the same optional environment:
+
+- `MTEX2016_Mercier_1st_exercise_python.ipynb`
+- `MTEX2016_Mercier_2nd_exercise_python.ipynb`
+- `MTEX2016_Mercier_3rd_exercise_python.ipynb`
+- `MTEX2016_Mercier_4th_exercise_python.ipynb`
+
 ## Tests
 
 ```shell

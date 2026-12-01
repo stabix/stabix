@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bicrystal GUI &mdash; Slip transfer analysis toolbox 3.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=af52c745" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="CPFE simulation preprocessing GUIs" href="preCPFE_gui.html" />
+    <link rel="prev" title="EBSD map GUI" href="ebsd_map_gui.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Slip transfer analysis toolbox
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="motivation.html">Motivation of this Work</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bicrystal_definition.html">Bicrystal Definition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="slip_transmission.html">Strain Transfer Across Grain Boundaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fatigue_crack.html">Fatigue and Crack Path Ranking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experimental_data.html">Experimental data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ebsd_map_gui.html">EBSD map GUI</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Bicrystal GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#loading-bicrystal-data">Loading bicrystal data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plotting-and-analyzing-a-bicrystal">Plotting and analyzing a bicrystal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tetragonal-phases">Tetragonal phases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#distribution-of-all-slip-transmission-parameters">Distribution of all slip transmission parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="preCPFE_gui.html">CPFE simulation preprocessing GUIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_from_paper.html">Analysis of literature data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="applications.html">STABiX applications and examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_gbinc.html">A MATLAB toolbox to analyze grain boundary inclination from SEM images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Slip transfer analysis toolbox</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Bicrystal GUI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/bicrystal_gui.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bicrystal-gui">
+<h1>Bicrystal GUI<a class="headerlink" href="#bicrystal-gui" title="Link to this heading"></a></h1>
+<p>This GUI supports quantitative analysis of slip transmission across the grain boundary in a bicrystal.</p>
+<p>The MATLAB function used to run the Bicrystal GUI is: <a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_bicrystal/A_gui_plotGB_Bicrystal.m">A_gui_plotGB_Bicrystal.m</a>.</p>
+<p>This includes:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#bicrystal-from-map"><span class="std std-ref">Plotting and analyzing a bicrystal</span></a></p></li>
+<li><p><a class="reference internal" href="#all-mprime-values"><span class="std std-ref">Distribution of all slip transmission parameters</span></a></p></li>
+</ul>
+<section id="loading-bicrystal-data">
+<h2>Loading bicrystal data<a class="headerlink" href="#loading-bicrystal-data" title="Link to this heading"></a></h2>
+<p>You can load bicrystal properties (material, phase, Euler angles of both grains,
+trace angle, etc.):</p>
+<ul class="simple">
+<li><p>from the <a class="reference external" href="https://stabix.readthedocs.io/en/latest/ebsd_map_gui.html">EBSD map GUI</a>,
+by entering a GB number and pressing <strong>PLOT BICRYSTAL</strong>;</p></li>
+<li><p>from a <a class="reference external" href="https://github.com/stabix/stabix/tree/master/gui_bicrystal/gui_bicrystal_data/kacher_2012/Kacher2012_Fig.12.yaml">bicrystal YAML configuration file</a>,
+by choosing <strong>Bicrystal</strong> and then <strong>Load Bicrystal config. file</strong> from the menu.</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/ebsd2bicrystal.png"><img alt="_images/ebsd2bicrystal.png" height="597" src="_images/ebsd2bicrystal.png" width="1478" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 23 </span><span class="caption-text"><em>Steps for configuring the Bicrystal GUI.</em></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="plotting-and-analyzing-a-bicrystal">
+<span id="bicrystal-from-map"></span><h2>Plotting and analyzing a bicrystal<a class="headerlink" href="#plotting-and-analyzing-a-bicrystal" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/BX.png"><img alt="_images/BX.png" height="366" src="_images/BX.png" width="272" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 24 </span><span class="caption-text"><em>Screenshot of the Bicrystal GUI.</em></span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The bicrystal legend shows the two selected slip-family entries only.
+Slip traces and coordinate-triad lines do not add automatic <code class="docutils literal notranslate"><span class="pre">data1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">data2</span></code>, etc. entries. Legend visibility, location, and LaTeX settings
+remain controlled by the GUI options.</p>
+</section>
+<section id="tetragonal-phases">
+<h2>Tetragonal phases<a class="headerlink" href="#tetragonal-phases" title="Link to this heading"></a></h2>
+<p>Select <code class="docutils literal notranslate"><span class="pre">bct</span></code> for the existing Sn/In examples or <code class="docutils literal notranslate"><span class="pre">fct</span></code> for the TiAl example.
+The lattice parameters in <code class="docutils literal notranslate"><span class="pre">listLattParam</span></code> supply the material’s c/a ratio.
+Slip calculations and surface traces use the tetragonal lattice metric:
+the Cartesian normal of (h k l) is proportional to [h, k, l/(c/a)],
+whereas the Cartesian direction [u v w] is proportional to [u, v, w*(c/a)].
+Vectors are normalized before calculating geometric slip-transfer parameters
+and Schmid factors. The cubic limit is recovered when c/a = 1.</p>
+<p>The TiAl elastic compliances are obtained by inverting the stiffness values
+already documented in <code class="docutils literal notranslate"><span class="pre">listElasticConstants</span></code> (Zambaldi 2010). Tetragonal
+Young’s moduli use all six independent entries of that compliance matrix.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>BCT/FCT currently reuse the BCC/FCC slip and twin index tables.
+These are geometric candidates, not validated material-specific
+deformation modes. In particular, this does not add a complete
+gamma-TiAl ordinary/superdislocation/order-twinning model, nor a
+validated slip/twin catalogue for beta-Sn or In. Validate the selected
+systems and material constants against appropriate experimental data.
+Unit-cell drawings remain schematic; their displayed c/a ratio is not
+used in the numerical slip calculations. Unnormalized direction
+vectors use a = 1, not physical Burgers-vector lengths.</p>
+</div>
+</section>
+<section id="distribution-of-all-slip-transmission-parameters">
+<span id="all-mprime-values"></span><h2>Distribution of all slip transmission parameters<a class="headerlink" href="#distribution-of-all-slip-transmission-parameters" title="Link to this heading"></a></h2>
+<p>You can open a new window to plot all values of the selected slip-transmission parameter for the selected slip families.</p>
+<p>The minimum/maximum map in the Bicrystal GUI supports both single-phase and
+two-phase materials (HCP, BCC/BCT and FCC/FCT). Each cell shows the selected
+extremum over one pair of slip families, with grain A on the vertical axis
+and grain B on the horizontal axis. Maps can be rectangular when the grains
+have different numbers of slip families. As for single-phase maps, twin
+systems are not included in this slip-family summary.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/all_mprime_values.png"><img alt="_images/all_mprime_values.png" height="360" src="_images/all_mprime_values.png" width="539" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 25 </span><span class="caption-text"><em>Screenshot of the distribution of slip-transmission parameters (e.g., the m’ parameter for a single-phase HCP bicrystal).</em></span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ebsd_map_gui.html" class="btn btn-neutral float-left" title="EBSD map GUI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="preCPFE_gui.html" class="btn btn-neutral float-right" title="CPFE simulation preprocessing GUIs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2013, MPI fuer Eisenforschung, www.mpie.de.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

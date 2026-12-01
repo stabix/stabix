@@ -1,0 +1,3 @@
+# MTEX for Python (pymtex) slip transmission example; requires Python >= 3.12.
+# Kept separate from requirements.txt, which supports Python >= 3.10.
+mtex[all]>=1.0.0
